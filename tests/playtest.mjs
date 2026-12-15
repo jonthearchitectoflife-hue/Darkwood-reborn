@@ -1,0 +1,48 @@
+import { chromium, devices } from 'playwright';
+import { mkdir, writeFile } from 'node:fs/promises';
+await mkdir('playtest-results',{recursive:true});
+const browser=await chromium.launch({args:['--no-sandbox']});
+const results=[];
+for(const [name,options] of [['desktop',{viewport:{width:1280,height:800}}],['mobile',{...devices['Pixel 7']}]]){
+ const context=await browser.newContext({...options,serviceWorkers:'block'});
+ const page=await context.newPage(); const errors=[]; const checks=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+ const click=async id=>page.locator(id).click({timeout:10000});
+ const shot=async label=>page.screenshot({path:'playtest-results/'+name+'-'+label+'.png'});
+ const pos=()=>page.evaluate(()=>({x:p.x,y:p.y}));
+ const check=(label,ok)=>{checks.push({label,ok});if(!ok)throw Error(label)};
+ try{
+ await page.goto(process.env.GAME_URL||'http://127.0.0.1:8000/',{waitUntil:'load'});
+ await shot('title'); await click('#gateOffline'); await click('#gatePlay');
+ await click('#nextStep'); await click('#nextStep');
+ if(await page.locator('#createName').isVisible())await page.locator('#createName').fill('Playtest Hero');
+ await shot('creation'); await click('#createDone');
+ await page.waitForFunction(()=>document.querySelector('#creation').hidden&&document.querySelector('#frontGate').hidden);
+ await page.waitForTimeout(800); await shot('spawn');
+ check('finite player position',await page.evaluate(()=>Number.isFinite(p.x)&&Number.isFinite(p.y)));
+ await click('#bag'); check('inventory opens',await page.locator('#panel').isVisible());await shot('inventory');await click('#close');
+ for(const [label,coords] of [['ravens-rest','500,690'],['dawnspire','500,-1320'],['blackthorn-hold','2680,680'],['ironcrag','-850,570']]){
+ if(!await page.locator('#devWarp').isVisible())await click('#utilityToggle');
+ await click('#devWarp');await click('[data-warp="'+coords+'"]');
+ const [x,y]=coords.split(',').map(Number);
+ await page.waitForFunction(({x,y})=>Math.hypot(p.x-x,p.y-y)<5,{x,y},{timeout:10000});
+ await page.waitForTimeout(700);await shot(label);checks.push({label:'warp '+label,ok:true});
+ }
+ const before=await pos();
+ if(name==='mobile'){
+ const b=await page.locator('#stick').boundingBox();const cdp=await context.newCDPSession(page);
+ const x=b.x+b.width/2,y=b.y+b.height/2;
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
+ await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+30,y}]});
+ await page.waitForTimeout(650);await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+ }else{const b=await page.locator('body > canvas').first().boundingBox();await page.mouse.click(b.width/2+65,b.height/2);await page.waitForTimeout(850);}
+ const after=await pos();check('movement changes position',Math.hypot(after.x-before.x,after.y-before.y)>2);
+ await shot('movement');
+ }catch(e){errors.push(String(e));await shot('failure').catch(()=>{});}
+ results.push({name,checks,errors});await context.close();
+}
+await browser.close();
+await writeFile('playtest-results/report.json',JSON.stringify(results,null,2));
+console.log(JSON.stringify(results,null,2));
+if(results.some(r=>r.errors.length||r.checks.some(c=>!c.ok)))process.exitCode=1;
