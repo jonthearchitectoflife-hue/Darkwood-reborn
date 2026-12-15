@@ -6,7 +6,7 @@ const results=[];
 for(const [name,options] of [['desktop',{viewport:{width:1280,height:800}}],['mobile',{...devices['Pixel 7']}]]){
  const context=await browser.newContext({...options,serviceWorkers:'block'});
  const page=await context.newPage(); const errors=[]; const checks=[];
- page.on('pageerror',e=>errors.push(e.message));
+ page.on('pageerror',e=>errors.push(e.stack||e.message));
  page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
  const click=async id=>page.locator(id).click({timeout:10000});
  const shot=async label=>page.screenshot({path:'playtest-results/'+name+'-'+label+'.png'});
@@ -58,6 +58,26 @@ for(const [name,options] of [['desktop',{viewport:{width:1280,height:800}}],['mo
  await page.evaluate(()=>{stopTrip();p.x=500;p.y=350;t={...p};foe=null;pendingHit=null;const o=enemies.find(e=>e.hp>0&&e.kind===5);if(o){o.x=p.x+40;o.y=p.y;o.homeX=o.x;o.homeY=o.y;o.hp=o.max;igniteAncient(o,performance.now());}});
  await page.waitForTimeout(400);await shot('ancient-axe-fire-1');await page.waitForTimeout(1150);await shot('ancient-axe-fire-2');
 
+
+
+ // World boss visual and mechanics audit in a disposable browser profile.
+ check('World boss spawns with 6500 HP',await page.evaluate(()=>worldBoss.hp===6500&&enemies.includes(worldBoss)));
+ if(!await page.locator('#devWarp').isVisible())await click('#utilityToggle');
+ await click('#devWarp');check('World boss advertised on realm map',await page.locator('#worldBossMapStatus').innerText().then(t=>t.includes('6500')));
+ await shot('world-boss-map');await click('#warpClose');
+ await page.evaluate(()=>{stopTrip();p.x=worldBoss.x;p.y=worldBoss.y+70;t={...p};foe=null;pendingHit=null;worldBoss.next=performance.now()+300;});
+ await page.waitForTimeout(900);await shot('world-boss-telegraph');
+ await page.waitForTimeout(1600);await shot('world-boss-impact');
+ const bossChecks=await page.evaluate(()=>{
+  let o=worldBoss,now=performance.now(),before=stats.xp,prior=groundLoot.length;
+  const shapes=worldBossDanger(o,{kind:'quake'},o.x,o.y)&&!worldBossDanger(o,{kind:'quake'},o.x+100,o.y)&&worldBossDanger(o,{kind:'eclipse'},o.x+80,o.y)&&!worldBossDanger(o,{kind:'eclipse'},o.x+20,o.y)&&worldBossDanger(o,{kind:'cleave',angle:0},o.x+70,o.y)&&!worldBossDanger(o,{kind:'cleave',angle:0},o.x-70,o.y)&&worldBossDanger(o,{kind:'meteor',x:o.x,y:o.y},o.x,o.y);
+  o.hp=1000;o.sequence=0;worldBossAttack(o,now);const enrage=o.warning.kind==='eclipse'&&o.warning.phase===3;
+  o.hp=0;o.dead=now;worldBossReward(o);worldBossReward(o);
+  const rewards=stats.xp===before+2500&&groundLoot.slice(prior).some(q=>q.i===12&&itemNames[q.j][12])&&o.respawnAt>now;
+  return {shapes,enrage,rewards};
+ });
+ check('Boss attacks have distinct safe zones',bossChecks.shapes);check('Boss enrages below 30% HP',bossChecks.enrage);check('Boss awards exclusive relic and XP exactly once',bossChecks.rewards);
+ await page.waitForTimeout(350);await shot('world-boss-loot');
 
  // Audit every declared landmark, district and NPC dialogue in isolated test saves.
  const audit=await page.evaluate(()=>{
