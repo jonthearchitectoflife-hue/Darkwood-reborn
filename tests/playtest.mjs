@@ -15,8 +15,9 @@ for(const [name,options] of [['desktop',{viewport:{width:1280,height:800}}],['mo
  try{
  await page.goto(process.env.GAME_URL||'http://127.0.0.1:8000/',{waitUntil:'load'});
  await shot('title'); await click('#gateOffline'); await click('#gatePlay');
+ await page.locator('#createName').fill('Jon');
  await click('#nextStep'); await click('#nextStep');
- if(await page.locator('#createName').isVisible())await page.locator('#createName').fill('Playtest Hero');
+ 
  await shot('creation'); await click('#createDone');
  await page.waitForFunction(()=>document.querySelector('#creation').hidden&&document.querySelector('#frontGate').hidden);
  await page.waitForTimeout(800); await shot('spawn');
@@ -38,6 +39,25 @@ for(const [name,options] of [['desktop',{viewport:{width:1280,height:800}}],['mo
  }else{const b=await page.locator('body > canvas').first().boundingBox();await page.mouse.click(b.width/2+65,b.height/2);await page.waitForTimeout(850);}
  const after=await pos();check('movement changes position',Math.hypot(after.x-before.x,after.y-before.y)>2);
  await shot('movement');
+ // Ancient axe: exercise real backpack equip UI, nonstacking fire and save data.
+ check('Jon receives Ancient Axe',await page.evaluate(()=>owned(0,11)));
+ await click('#bag');await click('#packTab');await click('[data-item="0,11"]');
+ await shot('ancient-axe-tooltip');
+ await click('[data-quick="0,11"]');
+ check('Ancient Axe equips and persists',await page.evaluate(()=>equipment[0]===11&&JSON.parse(localStorage.getItem('darkwood.progress')).equipment[0]===11));
+ await shot('ancient-axe-equipped');await click('#close');
+ const fireCheck=await page.evaluate(()=>{
+  const now=performance.now(),target={hp:100,kind:0};
+  igniteAncient(target,now);igniteAncient(target,now+500);
+  const refresh=target.ancientNext===now+1000&&target.ancientUntil===now+5500;
+  tickAncient(target,now+1000);const first=target.hp===88;
+  tickAncient(target,now+5500);const full=target.hp===40&&target.ancientNext===0;
+  return refresh&&first&&full;
+ });
+ check('Ancient Fire refreshes, does not stack, deals 60 damage',fireCheck);
+ await page.evaluate(()=>{stopTrip();p.x=500;p.y=350;t={...p};foe=null;pendingHit=null;const o=enemies.find(e=>e.hp>0&&e.kind===5);if(o){o.x=p.x+40;o.y=p.y;o.homeX=o.x;o.homeY=o.y;o.hp=o.max;igniteAncient(o,performance.now());}});
+ await page.waitForTimeout(400);await shot('ancient-axe-fire-1');await page.waitForTimeout(1150);await shot('ancient-axe-fire-2');
+
 
  // Audit every declared landmark, district and NPC dialogue in isolated test saves.
  const audit=await page.evaluate(()=>{
