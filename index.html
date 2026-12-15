@@ -614,9 +614,9 @@ function paintMountainMass(z,x0,y0){
   const slope=(heights[at-1]-heights[at+1])*.8+(heights[at-stride]-heights[at+stride])*1.8;
   const band=Math.floor(h*8),grain=Math.sin(x*.17+y*.08)*3+Math.cos(y*.32-x*.06)*2;
   const edge=heights[at+stride]===0,shadow=edge?-20:0;
-  const snow=x< -1450+45*Math.sin(y*.011)+25*Math.cos(y*.027)&&h>.23+.12*Math.sin(x*.06+y*.04);
-  const base=snow?[163,181,185]:[67,80,76];
-  const lit=Math.round(slope*125+band*3+grain+shadow+(h*8%1<.18?-9:0));
+  const snow=x< -1450+45*Math.sin(y*.011)+25*Math.cos(y*.027)&&Math.sin(x*.047+y*.022)+Math.cos(y*.075-x*.01)>.05;
+  const base=snow?[143,159,162]:[78,91,85];
+  const lit=Math.round(slope*42+band*2+grain+shadow+(h*8%1<.18?-4:0));
   z.fillStyle='rgb('+base.map(v=>Math.max(0,Math.min(255,v+lit))).join(',')+')';
   z.fillRect((i-2)*2,(j-2)*2,2,2);
  }
@@ -643,28 +643,45 @@ function drawWeather(now){let wet=Math.sin(now/85000)>.65;if(wet){g.globalAlpha=
 function drawCrag(x,y,w,h){
  const key=[x,y,w,h].join(',');let art=cragArt.get(key);
  if(!art){
-  art=document.createElement('canvas');art.width=Math.ceil(w*2+12);art.height=Math.ceil(h+18);
-  const old=g;try{g=art.getContext('2d');g.translate(w+6,h+5);
-  const seed=(Math.imul(x|0,73856093)^Math.imul(y|0,19349663))>>>0;
-  const noise=i=>((Math.imul(i+seed,1664525)+1013904223)>>>0)/4294967296;
-  const snowy=x< -1450;
-  const rock=snowy?['#3c4b50','#56666b','#73838a','#9aa8ab']:['#303b36','#48564d','#657267','#899083'];
-  townPoly([[-w,1],[-w*.7,-h*.22],[w*.7,-h*.18],[w,1],[w*.6,9],[-w*.65,9]],'#293630');
-  for(let k=0;k<3;k++){
-   let cx=(k-1)*w*.43,ww=w*(k===1?.55:.48),hh=h*(k===1?1:.58+noise(k)*.19);
-   let peak=cx+(noise(k+7)-.5)*ww*.35;
-   let outline=[[cx-ww,0],[cx-ww*.83,-hh*.22],[cx-ww*.67,-hh*.28],[cx-ww*.53,-hh*.53],[cx-ww*.32,-hh*.58],[peak,-hh],[peak+ww*.16,-hh*.83],[cx+ww*.42,-hh*.65],[cx+ww*.53,-hh*.39],[cx+ww*.78,-hh*.25],[cx+ww,0]];
-   g.save();townPoly(outline,rock[0]);g.beginPath();outline.forEach(([xx,yy],i)=>i?g.lineTo(xx,yy):g.moveTo(xx,yy));g.closePath();g.clip();
-   townPoly([[cx-ww,0],[cx-ww*.53,-hh*.53],[peak,-hh],[peak-ww*.08,-hh*.54],[cx+ww*.15,-hh*.25],[cx-ww*.08,0]],rock[2]);
-   townPoly([[peak,-hh],[peak+ww*.16,-hh*.83],[cx+ww*.53,-hh*.39],[cx+ww,0],[cx+ww*.15,-hh*.25],[peak-ww*.08,-hh*.54]],rock[1]);
-   for(let j=0;j<14;j++){let yy=-hh+j*hh/14,xx=cx-ww+noise(j+k*19)*ww*.7;townPoly([[xx,yy],[xx+ww*.65,yy-3],[xx+ww*.42,yy+4],[xx+ww*.12,yy+7]],rock[j%3]);}
-   for(let j=0;j<100;j++){let xx=cx+(noise(j*3+k*301)*2-1)*ww,yy=-noise(j*7+k*201)*hh;box(Math.round(xx),Math.round(yy),2+j%5,1+j%2,rock[j%4]);}
-   if(snowy){townPoly([[cx-ww*.65,-hh*.35],[cx-ww*.53,-hh*.53],[peak,-hh],[peak+ww*.16,-hh*.83],[cx+ww*.42,-hh*.65],[cx+ww*.24,-hh*.49],[peak+ww*.04,-hh*.62],[peak-ww*.15,-hh*.43],[cx-ww*.28,-hh*.51]],'#b6c7cc');townPoly([[peak,-hh],[peak+ww*.16,-hh*.83],[cx+ww*.24,-hh*.49],[peak+ww*.04,-hh*.62]],'#879da8');}
+  art=document.createElement('canvas');art.width=Math.ceil(w*2+16);art.height=Math.ceil(h+24);
+  const old=g;try{g=art.getContext('2d');g.translate(w+8,h+8);
+  let seed=(Math.imul(x|0,73856093)^Math.imul(y|0,19349663))>>>0;
+  const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+  const snow=x< -1450;
+  const pal=snow?{dark:'#34454d',face:'#64777f',light:'#92a3a9',top:'#c0cdd0',seam:'#465b64',snow:'#e1e8e4'}:{dark:'#303c38',face:'#626e63',light:'#849083',top:'#8c9685',seam:'#45534b',snow:'#b0b4a1'};
+  // Three interlocked shelves: broad flat summits and vertical, fractured escarpments.
+  for(let tier=2;tier>=0;tier--){
+   const span=w*(.68+tier*.12), base=-tier*h*.29, rise=h*(.27+tier*.035);
+   const left=-span,right=span,steps=12;
+   let rim=[],foot=[],back=[];
+   for(let i=0;i<=steps;i++){
+    let xx=Math.round(left+(right-left)*i/steps),dy=Math.round((rnd()-.5)*h*.09),end=i===0||i===steps?rise*.28:0;
+    let yy=Math.round(base-rise+dy+end);
+    rim.push([xx,yy]);foot.push([xx+Math.round((rnd()-.5)*7),Math.round(base+(rnd()-.5)*h*.045)]);
+    back.push([Math.round(xx*.85),Math.round(yy-h*.16-4-rnd()*8)]);
+   }
+   townPoly(foot.concat(foot.slice().reverse().map(([xx,yy])=>[xx+7,yy+8])),pal.dark);
+   for(let i=0;i<steps;i++){
+    const A=rim[i],B=rim[i+1],C=foot[i+1],D=foot[i];
+    townPoly([A,B,C,D],i%4===1?pal.dark:i%3===0?pal.light:pal.face);
+    let mid=[Math.round((A[0]+B[0])/2),Math.round((A[1]+B[1])/2)];
+    townPoly([mid,B,C,[Math.round((D[0]+C[0])/2+2),Math.round((D[1]+C[1])/2)]],pal.seam);
+    for(let j=1;j<5;j++){
+     let t=j/5,ax=A[0]+(D[0]-A[0])*t,ay=A[1]+(D[1]-A[1])*t,bx=B[0]+(C[0]-B[0])*t,by=B[1]+(C[1]-B[1])*t;
+     townPoly([[ax,ay],[bx,by],[bx-2,by+2],[ax+1,ay+3]],j%2?pal.seam:pal.light);
+    }
+   }
+   townPoly(back.concat(rim.slice().reverse()),pal.top);
+   g.save();g.beginPath();back.concat(rim.slice().reverse()).forEach(([xx,yy],i)=>i?g.lineTo(xx,yy):g.moveTo(xx,yy));g.closePath();g.clip();
+   for(let j=0;j<170;j++){let xx=Math.round((rnd()*2-1)*span),yy=Math.round(base-rise-h*.23+rnd()*h*.32);box(xx,yy,2+Math.floor(rnd()*8),1+Math.floor(rnd()*3),j%4===0?pal.seam:j%3===0?pal.light:snow?pal.snow:pal.top)}
    g.restore();
+   for(let i=0;i<steps;i++){let A=rim[i],B=rim[i+1];townPoly([A,B,[B[0],B[1]+2],[A[0],A[1]+2]],snow?pal.snow:pal.light)}
   }
+  // Talus at the base, not free-standing peaks.
+  for(let j=0;j<24;j++){let xx=Math.round((rnd()*2-1)*w*.91),yy=Math.round(rnd()*8-2),rr=2+Math.round(rnd()*6);townPoly([[xx-rr,yy],[xx-rr+2,yy-rr],[xx+rr-2,yy-rr-1],[xx+rr,yy]],pal.dark);townPoly([[xx-rr+2,yy-rr],[xx+rr-2,yy-rr-1],[xx+rr,yy],[xx,yy-2]],pal.light)}
   }finally{g=old}cragArt.set(key,art);if(cragArt.size>180)cragArt.delete(cragArt.keys().next().value);
  }
- g.drawImage(art,x-w-6,y-h-5);
+ g.drawImage(art,Math.round(x-w-8),Math.round(y-h-8));
 }
 function drawAbbey(q){let {x,y}=q;box(x-60,y-53,120,93,'#464d3f');for(let i=0;i<90;i++)box(x-58+(i*37)%116,y-51+(i*23)%89,3,2,['#5c6350','#394338','#747765'][i%3]);masonry(x-58,y-65,116,20,true);masonry(x-58,y-45,12,68,true);masonry(x+46,y-45,12,68,true);for(let i of [-1,1]){let xx=x+i*29;masonry(xx-11,y-43,22,43,true);townPoly([[xx-7,y-2],[xx-7,y-22],[xx,y-32],[xx+7,y-22],[xx+7,y-2]],'#242e28');box(xx-8,y-23,2,21,'#a1a393')}masonry(x-13,y-70,26,48,true);townPoly([[x-8,y-26],[x-8,y-48],[x,y-59],[x+8,y-48],[x+8,y-26]],'#222c26');for(let i=0;i<20;i++){let xx=x-53+(i*31)%106,yy=y+8+(i*13)%30;box(xx,yy,5,3,'#777b6b');box(xx,yy,5,1,'#a0a08c')}}function drawFort(q){let {x,y}=q;
 if(q.name==='Stonewatch')for(let k=0;k<4;k++){
