@@ -31,11 +31,10 @@ for(const [name,options] of [['desktop',{viewport:{width:1280,height:800}}],['mo
  }
  const before=await pos();
  if(name==='mobile'){
- const b=await page.locator('#stick').boundingBox();const cdp=await context.newCDPSession(page);
- const x=b.x+b.width/2,y=b.y+b.height/2;
- await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
- await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+30,y}]});
- await page.waitForTimeout(650);await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+ check('tap-only movement',await page.locator('#stick').count()===0);
+ const b=await page.locator('body > canvas').first().boundingBox();
+ await page.touchscreen.tap(b.x+b.width/2+60,b.y+b.height/2);
+ await page.waitForTimeout(900);
  }else{const b=await page.locator('body > canvas').first().boundingBox();await page.mouse.click(b.width/2+65,b.height/2);await page.waitForTimeout(850);}
  const after=await pos();check('movement changes position',Math.hypot(after.x-before.x,after.y-before.y)>2);
  await shot('movement');
@@ -44,7 +43,7 @@ for(const [name,options] of [['desktop',{viewport:{width:1280,height:800}}],['mo
  const audit=await page.evaluate(()=>{
   const points=[...sites.map(q=>({name:q.name,x:q.x,y:q.y})),...wards.map(q=>({name:q.city+' / '+q.title,x:q.x,y:q.y}))];
   const dialogues=[];const issues=[];
-  for(const n of townNPCs){
+  for(const n of [...townNPCs,...wards.flatMap(q=>Array.from({length:7},(_,i)=>resident(q,i)))]){
    try{townDialog(n);const body=document.querySelector('#townBody');const text=body.innerText;const actions=[...body.querySelectorAll('button')].map(b=>b.innerText);
     dialogues.push({name:n.name,role:n.role,text,actions});if(!text.trim()||/\\bundefined\\b/.test(text))issues.push('Invalid dialogue: '+n.name);
    }catch(e){issues.push(n.name+': '+e.message)}
