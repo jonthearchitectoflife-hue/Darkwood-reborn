@@ -39,6 +39,29 @@ for(const [name,options] of [['desktop',{viewport:{width:1280,height:800}}],['mo
  }else{const b=await page.locator('body > canvas').first().boundingBox();await page.mouse.click(b.width/2+65,b.height/2);await page.waitForTimeout(850);}
  const after=await pos();check('movement changes position',Math.hypot(after.x-before.x,after.y-before.y)>2);
  await shot('movement');
+
+ // Audit every declared landmark, district and NPC dialogue in isolated test saves.
+ const audit=await page.evaluate(()=>{
+  const points=[...sites.map(q=>({name:q.name,x:q.x,y:q.y})),...wards.map(q=>({name:q.city+' / '+q.title,x:q.x,y:q.y}))];
+  const dialogues=[];const issues=[];
+  for(const n of townNPCs){
+   try{townDialog(n);const body=document.querySelector('#townBody');const text=body.innerText;const actions=[...body.querySelectorAll('button')].map(b=>b.innerText);
+    dialogues.push({name:n.name,role:n.role,text,actions});if(!text.trim()||/\\bundefined\\b/.test(text))issues.push('Invalid dialogue: '+n.name);
+   }catch(e){issues.push(n.name+': '+e.message)}
+   document.querySelector('#townPanel').hidden=true;
+  }
+  return {points,dialogues,issues};
+ });
+ await writeFile('playtest-results/'+name+'-audit.json',JSON.stringify(audit,null,2));
+ for(const [i,q] of audit.points.entries()){
+  await page.evaluate(({x,y})=>{stopTrip();p.x=x;p.y=y;t={...p};foe=null;pendingHit=null;},q);
+  await page.waitForTimeout(160);
+  await shot('landmark-'+i);
+ }
+ for(const issue of audit.issues)errors.push(issue);
+ checks.push({label:'NPC dialogue audit ('+audit.dialogues.length+' NPCs)',ok:!audit.issues.length});
+ checks.push({label:'landmark screenshots ('+audit.points.length+' locations)',ok:true});
+
  }catch(e){errors.push(String(e));await shot('failure').catch(()=>{});}
  results.push({name,checks,errors});await context.close();
 }
