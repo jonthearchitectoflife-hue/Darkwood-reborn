@@ -86,7 +86,7 @@
   <div class="slotTools"><button id="gateBack">Back</button><button id="gateEdit">Customize</button><button id="gateDelete">Delete</button></div>
  </div>
 </section>
-<small>BUILD 0.117.0</small></div></div>
+<small>BUILD 0.118.0</small></div></div>
 <div id="creation" hidden><section><h2>Forge your legend</h2><style>#creation{z-index:1000;background:radial-gradient(ellipse,#354839,#101b16 70%);overflow:auto}#creation section{width:min(90vw,560px);max-height:94dvh;overflow:auto;box-sizing:border-box;border:2px solid #a58b57;padding:16px;background:#18251e}#creation #createPreview{width:144px;height:168px;margin:auto;background:radial-gradient(ellipse,#465c42,#18251e 75%)}#creation label{display:flex;justify-content:space-between;gap:8px;margin:8px 0}#creation select,#creation input{max-width:55%}</style><canvas id="createPreview" width="48" height="56"></canvas><label>Preview<select id="previewMode"><option value="gear">Equipped armor</option><option value="base">Without armor</option></select></label><label>Name<input id="createName" maxlength="20" value="Wanderer"></label><div style="border:1px solid #a58b57;padding:10px"><b>Choose your allegiance</b><label>Faction<select id="createFaction"><option>Covenant</option><option>Dreadborn</option></select></label><p id="factionLore"></p></div><label>Race<select id="createRace"></select></label><p id="raceLore"></p><label>Body<select id="createBody"><option>Masculine</option><option>Feminine</option></select></label><label>Class<select id="createClass"><option>Warrior</option><option>Ranger</option><option>Mage</option><option>Rogue</option><option>Paladin</option><option>Ironbound</option><option>Bloodsworn</option><option>Emberborn</option></select></label><label>Complexion<select id="createSkin"><option value="0">Fair</option><option value="1">Warm</option><option value="2">Deep</option></select></label><label>Hair<select id="createHair"><option value="0">Chestnut</option><option value="1">Black</option><option value="2">Silver</option><option value="3">Copper</option></select></label><label>Hair style<select id="createStyle"><option>Short</option><option>Long</option><option>Shaved</option></select></label><label>Facial hair<select id="createBeard"><option>None</option><option>Beard</option></select></label><p id="classLore"></p><button id="createDone">Enter Darkwood</button></section></div><style>
 button{touch-action:manipulation;cursor:pointer}
 button:active:not(:disabled){filter:brightness(1.35)}
@@ -667,7 +667,7 @@ body:has(#townPanel:not([hidden]),#warpPanel:not([hidden]),#mapframe.expanded,#p
 #sheet #slots .filters button{min-width:43px}
 #sheet #slots .paper-slot small{font-size:14px}
 #sheet #slots .pack-title{color:#edcc85}
-</style><div id="targetFrame" hidden><canvas id="targetPortrait" width="40" height="48"></canvas><b id="targetName"></b><small id="targetLevel"></small><div id="targetHealth"><i></i></div><small id="targetHP"></small><div id="targetCast" hidden><i></i></div></div><div id="hud"><canvas id="avatar" width="40" height="48"></canvas><b id="charname">Wanderer</b><small style='color:#d3b875'>BUILD 0.117.0</small><div id="health"></div><small>100 / 100 HP · Lv. 1</small><div id="xp"></div><small>0 XP · 0 crowns</small></div><button id="refresh" aria-label="Refresh game">↻</button><button id="mapframe" aria-label="Toggle enlarged minimap"><div class="maplabel">N ▲ · DARKWOOD</div><canvas id="minimap" width="125" height="100"></canvas><div class="maplegend">◆ YOU · • FOE · <span style="color:#ff775c">✦ BOSS</span></div></button><button id="audioBtn" aria-label="Audio settings">♫</button><div id="audioPanel" hidden><label>Music <input id="musicVolume" type="range" min="0" max="100" value="35"></label><label>Effects <input id="fxVolume" type="range" min="0" max="100" value="55"></label></div><div id="lootToast" hidden></div><button id="talentOpen" aria-label="Talents"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#744027" stroke="#d9af65" stroke-width="2" d="M3 8L15 6L18 8L21 6L33 8V30L21 29L18 31L15 29L3 30Z"/><path fill="#f9d890" d="M5 5L14 4L18 8L22 4L31 5V26L21 25L18 28L15 25L5 26Z"/><path fill="#264853" d="M6 6H14L18 9L22 6H30V24H21L18 27L15 24H6Z"/><path stroke="#070e25" d="M18 9V26"/><path fill="#ffd26d" d="M18 4L20 13L28 15L20 17L18 24L16 17L8 15L16 13Z"/><path fill="#fffee7" d="M18 10L21 15L18 19L15 15Z"/></svg></button><div id="talentPanel" hidden><section id="talentSheet"><button id="talentClose">✕</button><h2>Paths of the Fallen</h2><small id="talentPoints"></small><details id="spellBook"></details><div id="talentGrid"></div><div id="talentDetail">Choose a talent to learn. Follow the links to unlock higher ranks.</div></section></div><button id="bag" aria-label="Backpack"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M11 11V6L14 4H22L25 6V11" fill="none" stroke="#e8b662" stroke-width="3"/><path fill="#6d3723" stroke="#e6af5a" stroke-width="1.5" d="M5 11Q18 6 31 11L33 28L30 32H6L3 28Z"/><path fill="#a96332" d="M7 17H29V28H7Z"/><path fill="#c98141" stroke="#52251a" stroke-width="2" d="M5 11Q17 6 31 11V17L18 22L5 17Z"/><path stroke="#ffe39a" d="M6 12Q18 8 30 12M7 18L18 22L29 18" fill="none"/><path fill="#532419" d="M9 11H12V31H9ZM24 11H27V31H24Z"/><path fill="#ffcb59" d="M14 17H22V24H14ZM8 23H13V26H8ZM23 23H28V26H23Z"/><path fill="#422221" d="M16 19H20V22H16Z"/></svg></button><div id="abilities"><button id="cleave" aria-label="Whirlwind cleave"><svg viewBox="0 0 32 32" shape-rendering="crispEdges"><path fill="#435348" d="M2 2H30V30H2Z"/><path fill="#a3b7ad" d="M4 19H7V23H12V26H21V23H25V19H28V25H24V28H10V25H4Z"/><path fill="#dce5d6" d="M9 23L24 5H28V9L13 26Z"/><path fill="#b49759" d="M6 20L15 27L13 29L4 22Z"/></svg>Cleave<small id="cd1"></small></button><button id="bash" aria-label="Shield bash"><svg viewBox="0 0 32 32" shape-rendering="crispEdges"><path fill="#403e34" d="M2 2H30V30H2Z"/><path fill="#b7a477" d="M10 5H24V8H28V19H25V24H21V28H17V24H13V20H10Z"/><path fill="#536e79" d="M13 8H24V20L19 25L13 19Z"/><path fill="#d5d9c1" d="M17 10H21V21H17Z"/><path fill="#d2b276" d="M2 9H8V12H2ZM4 16H9V19H4Z"/></svg>Bash<small id="cd3"></small></button><button id="guard" aria-label="Shield guard"><svg viewBox="0 0 32 32" shape-rendering="crispEdges"><path fill="#344b43" d="M2 2H30V30H2Z"/><path fill="#c8af70" d="M5 6H12V3H20V6H27V20H24V24H20V28H12V24H8V20H5Z"/><path fill="#657e86" d="M8 8H24V19L16 25L8 19Z"/><path fill="#e4d9ac" d="M14 8H18V22H14ZM10 12H22V16H10Z"/></svg>Guard<small id="cd2"></small></button><button id="special" aria-label="Talent ability"><svg viewBox="0 0 32 32"><path d="M16 2L20 12 30 16 20 20 16 30 12 20 2 16 12 12Z" fill="#bda16b" stroke="#f1dba1"/></svg><span id="specialName">Power</span><small id="specialCD"></small></button></div><div id="notice" style="position:absolute;bottom:22px;left:12px;max-width:55%;color:#e9dbb8;text-shadow:1px 2px black;pointer-events:none">Tap to move · Tap a foe to attack</div><style>
+</style><div id="targetFrame" hidden><canvas id="targetPortrait" width="40" height="48"></canvas><b id="targetName"></b><small id="targetLevel"></small><div id="targetHealth"><i></i></div><small id="targetHP"></small><div id="targetCast" hidden><i></i></div></div><div id="hud"><canvas id="avatar" width="40" height="48"></canvas><b id="charname">Wanderer</b><small style='color:#d3b875'>BUILD 0.118.0</small><div id="health"></div><small>100 / 100 HP · Lv. 1</small><div id="xp"></div><small>0 XP · 0 crowns</small></div><button id="refresh" aria-label="Refresh game">↻</button><button id="mapframe" aria-label="Toggle enlarged minimap"><div class="maplabel">N ▲ · DARKWOOD</div><canvas id="minimap" width="125" height="100"></canvas><div class="maplegend">◆ YOU · • FOE · <span style="color:#ff775c">✦ BOSS</span></div></button><button id="audioBtn" aria-label="Audio settings">♫</button><div id="audioPanel" hidden><label>Music <input id="musicVolume" type="range" min="0" max="100" value="35"></label><label>Effects <input id="fxVolume" type="range" min="0" max="100" value="55"></label></div><div id="lootToast" hidden></div><button id="talentOpen" aria-label="Talents"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#744027" stroke="#d9af65" stroke-width="2" d="M3 8L15 6L18 8L21 6L33 8V30L21 29L18 31L15 29L3 30Z"/><path fill="#f9d890" d="M5 5L14 4L18 8L22 4L31 5V26L21 25L18 28L15 25L5 26Z"/><path fill="#264853" d="M6 6H14L18 9L22 6H30V24H21L18 27L15 24H6Z"/><path stroke="#070e25" d="M18 9V26"/><path fill="#ffd26d" d="M18 4L20 13L28 15L20 17L18 24L16 17L8 15L16 13Z"/><path fill="#fffee7" d="M18 10L21 15L18 19L15 15Z"/></svg></button><div id="talentPanel" hidden><section id="talentSheet"><button id="talentClose">✕</button><h2>Paths of the Fallen</h2><small id="talentPoints"></small><details id="spellBook"></details><div id="talentGrid"></div><div id="talentDetail">Choose a talent to learn. Follow the links to unlock higher ranks.</div></section></div><button id="bag" aria-label="Backpack"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M11 11V6L14 4H22L25 6V11" fill="none" stroke="#e8b662" stroke-width="3"/><path fill="#6d3723" stroke="#e6af5a" stroke-width="1.5" d="M5 11Q18 6 31 11L33 28L30 32H6L3 28Z"/><path fill="#a96332" d="M7 17H29V28H7Z"/><path fill="#c98141" stroke="#52251a" stroke-width="2" d="M5 11Q17 6 31 11V17L18 22L5 17Z"/><path stroke="#ffe39a" d="M6 12Q18 8 30 12M7 18L18 22L29 18" fill="none"/><path fill="#532419" d="M9 11H12V31H9ZM24 11H27V31H24Z"/><path fill="#ffcb59" d="M14 17H22V24H14ZM8 23H13V26H8ZM23 23H28V26H23Z"/><path fill="#422221" d="M16 19H20V22H16Z"/></svg></button><div id="abilities"><button id="cleave" aria-label="Whirlwind cleave"><svg viewBox="0 0 32 32" shape-rendering="crispEdges"><path fill="#435348" d="M2 2H30V30H2Z"/><path fill="#a3b7ad" d="M4 19H7V23H12V26H21V23H25V19H28V25H24V28H10V25H4Z"/><path fill="#dce5d6" d="M9 23L24 5H28V9L13 26Z"/><path fill="#b49759" d="M6 20L15 27L13 29L4 22Z"/></svg>Cleave<small id="cd1"></small></button><button id="bash" aria-label="Shield bash"><svg viewBox="0 0 32 32" shape-rendering="crispEdges"><path fill="#403e34" d="M2 2H30V30H2Z"/><path fill="#b7a477" d="M10 5H24V8H28V19H25V24H21V28H17V24H13V20H10Z"/><path fill="#536e79" d="M13 8H24V20L19 25L13 19Z"/><path fill="#d5d9c1" d="M17 10H21V21H17Z"/><path fill="#d2b276" d="M2 9H8V12H2ZM4 16H9V19H4Z"/></svg>Bash<small id="cd3"></small></button><button id="guard" aria-label="Shield guard"><svg viewBox="0 0 32 32" shape-rendering="crispEdges"><path fill="#344b43" d="M2 2H30V30H2Z"/><path fill="#c8af70" d="M5 6H12V3H20V6H27V20H24V24H20V28H12V24H8V20H5Z"/><path fill="#657e86" d="M8 8H24V19L16 25L8 19Z"/><path fill="#e4d9ac" d="M14 8H18V22H14ZM10 12H22V16H10Z"/></svg>Guard<small id="cd2"></small></button><button id="special" aria-label="Talent ability"><svg viewBox="0 0 32 32"><path d="M16 2L20 12 30 16 20 20 16 30 12 20 2 16 12 12Z" fill="#bda16b" stroke="#f1dba1"/></svg><span id="specialName">Power</span><small id="specialCD"></small></button></div><div id="notice" style="position:absolute;bottom:22px;left:12px;max-width:55%;color:#e9dbb8;text-shadow:1px 2px black;pointer-events:none">Tap to move · Tap a foe to attack</div><style>
 #panel{padding:6px;background:#070912b8}
 #panel #sheet{position:relative;box-sizing:border-box;width:min(100%,436px);height:min(94dvh,736px);max-width:100%;overflow:hidden;display:flex;flex-direction:column;text-align:left;padding:9px;font:15px/1.3 Georgia;color:#e6d9c0;background:radial-gradient(ellipse at 50% 15%,#323038,#1c1b23 58%,#13141b);border:4px ridge #b59460}
 #panel #sheet *{box-sizing:border-box}
@@ -1987,7 +1987,7 @@ function drawWildSites(now){for(let q of sites){let {x,y,type}=q;if(x<cam.x-350|
  return y
 }
 function coversHero(o){return Math.abs(o.x-p.x)<60*o.s+9&&o.y>=p.y-1&&o.y-p.y<119*o.s+4}
-function tree(o){if(!o.art){let cv=document.createElement('canvas');cv.width=120;cv.height=126;let z=cv.getContext('2d'),n=(o.x*997+o.y*31)>>>0;let rand=()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296};let rect=(x,y,w,h,c)=>{z.fillStyle=c;z.fillRect(Math.round(x),Math.round(y),Math.ceil(w),Math.ceil(h))};let poly=(p,c)=>{z.fillStyle=c;z.beginPath();p.forEach(([x,y],i)=>i?z.lineTo(x,y):z.moveTo(x,y));z.closePath();z.fill()};let bark=o.kind===2?['#393d34','#77786a','#b1a58b']:['#252a23','#514334','#806449'];let lean=Math.round(rand()*12-6);poly([[35,118],[48,108],[52,79],[48+lean,48],[57+lean,30],[65+lean,50],[65,83],[70,109],[85,118],[67,115],[61,121],[53,115]],bark[0]);poly([[47,115],[55,106],[56,77],[52+lean,48],[59+lean,45],[62,82],[64,109],[72,115],[61,112],[55,118]],bark[1]);for(let i=0;i<32;i++){let y=55+rand()*57,x=55+rand()*8;rect(x,y,1,2+rand()*6,bark[i%3])}for(let side of [-1,1]){let branch=[[58,88],[58+side*9,69],[58+side*20,56],[58+side*30,45],[58+side*26,57],[58+side*13,73],[58+side*5,89]];poly(branch,bark[0]);z.save();z.beginPath();branch.forEach(([x,y],i)=>i?z.lineTo(x,y):z.moveTo(x,y));z.closePath();z.clip();poly([[58,84],[58+side*10,67],[58+side*29,46],[58+side*23,59],[58+side*7,84]],bark[1]);for(let j=0;j<48;j++){let t=rand(),x=58+side*(5+t*25)+(rand()-.5)*7,y=86-t*40;rect(x,y,1,2+rand()*5,bark[j%3])}z.restore()}o.trunk=cv;cv=document.createElement('canvas');cv.width=120;cv.height=126;z=cv.getContext('2d');let colors=o.kind===3?['#26382a','#465139','#687044','#92905b']:o.kind===2?['#253b2b','#3e5034','#64734a','#84915a']:o.kind===1?['#142c29','#24443b','#365c48','#56765a']:['#172e26','#294a32','#41613d','#68834c'];let clusters=[];if(o.kind===1){for(let j=0;j<7;j++){let y=12+j*10,rx=5+j*5;poly([[60+lean,y-9],[60+lean-rx,y+9],[60+lean-rx*.6,y+8],[60+lean-rx*.8,y+14],[60+lean,y+10],[60+lean+rx*.8,y+14],[60+lean+rx*.6,y+8],[60+lean+rx,y+9]],colors[0]);poly([[60+lean,y-7],[60+lean-rx*.82,y+8],[60+lean,y+5],[60+lean+rx*.5,y+10],[60+lean+rx*.85,y+9]],colors[1]);for(let k=0;k<35;k++){let t=rand(),xx=(rand()-.5)*rx*1.6*t;rect(60+lean+xx,y-5+t*15,2,1,colors[k%2+2])}}}else{for(let j=0;j<15;j++){let angle=rand()*6.28,rad=rand()*(o.kind===3?33:26);clusters.push([60+Math.cos(angle)*rad,49+Math.sin(angle)*rad*(o.kind===3?.55:.8),12+rand()*12,9+rand()*12])}}if(o.kind!==1)for(let side of [-1,1]){clusters.push([60+side*17,65,14,10],[60+side*9,72,10,7],[60+side*26,55,12,9])}clusters.sort((a,b)=>a[1]-b[1]);for(let [x,y,rx,ry] of clusters){for(let yy=-ry;yy<ry;yy+=2){let span=rx*Math.sqrt(Math.max(0,1-(yy/ry)**2))*(.83+rand()*.2);rect(x-span,y+yy,span*2,2,colors[0]);if(span>4)rect(x-span+2,y+yy,span*2-4,2,colors[yy<0?2:1])}for(let j=0;j<100;j++){let xx=(rand()*2-1)*rx,yy=(rand()*2-1)*ry;if((xx/rx)**2+(yy/ry)**2<.85)rect(x+xx,y+yy,1+rand()*3,1+rand()*2,colors[yy<0?2+Math.floor(rand()*2):Math.floor(rand()*3)])}}o.art=cv}g.save();g.translate(Math.round(o.x),Math.round(o.y));g.scale(o.s,o.s);g.fillStyle='#202d24';g.globalAlpha=.32;g.beginPath();g.ellipse(9,0,24,7,0,0,7);g.fill();g.globalAlpha=g.canvas===c&&coversHero(o)?.38:1;g.drawImage(o.trunk,-60,-118);let time=performance.now(),gust=Math.sin(time*.00038+o.x*.003);g.save();g.translate(0,-39);g.transform(1,0,-gust*.012,1,0,0);g.drawImage(o.art,-60,-79);g.restore();g.restore()} let pendingHit=null,combo=0,impactUntil=0,cleaveAt=-10000,guardAt=-10000,guardUntil=0,cleaveHit=false,bashAt=-10000,bashHit=true;let gear=0,stats={hp:100,xp:0,gold:0,kills:0},foe=null,strike=0,flash=0;let equipment=Array(6).fill(0),loot=[],pendingDrops=[];try{let saved=JSON.parse(localStorage.getItem('darkwood.progress')||'null');if(saved){stats=saved.stats;gear=Math.min(saved.gear||0,stats.kills>=6?2:stats.kills>=2?1:0);loot=Array.isArray(saved.loot)?saved.loot:[];if(!saved.lootVersion){
+function tree(o){if(!o.art){let cv=document.createElement('canvas');cv.width=120;cv.height=126;let z=cv.getContext('2d'),n=(o.x*997+o.y*31)>>>0;let rand=()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296};let rect=(x,y,w,h,c)=>{z.fillStyle=c;z.fillRect(Math.round(x),Math.round(y),Math.ceil(w),Math.ceil(h))};let poly=(p,c)=>{z.fillStyle=c;z.beginPath();p.forEach(([x,y],i)=>i?z.lineTo(x,y):z.moveTo(x,y));z.closePath();z.fill()};let bark=o.kind===2?['#393d34','#77786a','#b1a58b']:['#252a23','#514334','#806449'];let lean=Math.round(rand()*12-6);poly([[35,118],[48,108],[52,79],[48+lean,48],[57+lean,30],[65+lean,50],[65,83],[70,109],[85,118],[67,115],[61,121],[53,115]],bark[0]);poly([[47,115],[55,106],[56,77],[52+lean,48],[59+lean,45],[62,82],[64,109],[72,115],[61,112],[55,118]],bark[1]);for(let i=0;i<32;i++){let y=55+rand()*57,x=55+rand()*8;rect(x,y,1,2+rand()*6,bark[i%3])}for(let side of [-1,1]){let branch=[[58,88],[58+side*9,69],[58+side*20,56],[58+side*30,45],[58+side*26,57],[58+side*13,73],[58+side*5,89]];poly(branch,bark[0]);z.save();z.beginPath();branch.forEach(([x,y],i)=>i?z.lineTo(x,y):z.moveTo(x,y));z.closePath();z.clip();poly([[58,84],[58+side*10,67],[58+side*29,46],[58+side*23,59],[58+side*7,84]],bark[1]);for(let j=0;j<48;j++){let t=rand(),x=58+side*(5+t*25)+(rand()-.5)*7,y=86-t*40;rect(x,y,1,2+rand()*5,bark[j%3])}z.restore()}o.trunk=cv;cv=document.createElement('canvas');cv.width=120;cv.height=126;z=cv.getContext('2d');let colors=o.kind===3?['#26382a','#465139','#687044','#92905b']:o.kind===2?['#253b2b','#3e5034','#64734a','#84915a']:o.kind===1?['#142c29','#24443b','#365c48','#56765a']:['#172e26','#294a32','#41613d','#68834c'];let clusters=[];if(o.kind===1){for(let j=0;j<7;j++){let y=12+j*10,rx=5+j*5;poly([[60+lean,y-9],[60+lean-rx,y+9],[60+lean-rx*.6,y+8],[60+lean-rx*.8,y+14],[60+lean,y+10],[60+lean+rx*.8,y+14],[60+lean+rx*.6,y+8],[60+lean+rx,y+9]],colors[0]);poly([[60+lean,y-7],[60+lean-rx*.82,y+8],[60+lean,y+5],[60+lean+rx*.5,y+10],[60+lean+rx*.85,y+9]],colors[1]);for(let k=0;k<35;k++){let t=rand(),xx=(rand()-.5)*rx*1.6*t;rect(60+lean+xx,y-5+t*15,2,1,colors[k%2+2])}}}else{for(let j=0;j<15;j++){let angle=rand()*6.28,rad=rand()*(o.kind===3?33:26);clusters.push([60+Math.cos(angle)*rad,49+Math.sin(angle)*rad*(o.kind===3?.55:.8),12+rand()*12,9+rand()*12])}}if(o.kind!==1)for(let side of [-1,1]){clusters.push([60+side*17,65,14,10],[60+side*9,72,10,7],[60+side*26,55,12,9])}clusters.sort((a,b)=>a[1]-b[1]);for(let [x,y,rx,ry] of clusters){for(let yy=-ry;yy<ry;yy+=2){let span=rx*Math.sqrt(Math.max(0,1-(yy/ry)**2))*(.83+rand()*.2);rect(x-span,y+yy,span*2,2,colors[0]);if(span>4)rect(x-span+2,y+yy,span*2-4,2,colors[yy<0?2:1])}for(let j=0;j<100;j++){let xx=(rand()*2-1)*rx,yy=(rand()*2-1)*ry;if((xx/rx)**2+(yy/ry)**2<.85)rect(x+xx,y+yy,1+rand()*3,1+rand()*2,colors[yy<0?2+Math.floor(rand()*2):Math.floor(rand()*3)])}}o.art=cv}g.save();g.translate(Math.round(o.x),Math.round(o.y));g.scale(o.s,o.s);g.fillStyle='#202d24';g.globalAlpha=.32;g.beginPath();g.ellipse(9,0,24,7,0,0,7);g.fill();g.globalAlpha=g.canvas===c&&coversHero(o)?.38:1;g.drawImage(o.trunk,-60,-118);let time=performance.now(),gust=Math.sin(time*.00038+o.x*.003);g.save();g.translate(0,-39);g.transform(1,0,-gust*.012,1,0,0);g.drawImage(o.art,-60,-79);g.restore();g.restore()} let pendingHit=null,combo=0,cleaveAt=-10000,guardAt=-10000,guardUntil=0,cleaveHit=false,bashAt=-10000,bashHit=true;let gear=0,stats={hp:100,xp:0,gold:0,kills:0},foe=null,strike=0;let equipment=Array(6).fill(0),loot=[],pendingDrops=[];try{let saved=JSON.parse(localStorage.getItem('darkwood.progress')||'null');if(saved){stats=saved.stats;gear=Math.min(saved.gear||0,stats.kills>=6?2:stats.kills>=2?1:0);loot=Array.isArray(saved.loot)?saved.loot:[];if(!saved.lootVersion){
  for(let j=0;j<6;j++)for(let i=1;i<=(stats.kills>=6?2:stats.kills>=2?1:0);i++)if(!loot.includes(j+':'+i))loot.push(j+':'+i);
 }if(Array.isArray(saved.unclaimed))pendingDrops=saved.unclaimed;equipment=Array.isArray(saved.equipment)&&saved.equipment.length===6?saved.equipment:Array(6).fill(gear)}}catch(e){}function save(){try{localStorage.setItem('darkwood.progress',JSON.stringify({lootVersion:116,stats,gear,equipment,loot,unclaimed:groundLoot.slice(-80).map(({x,y,i,j})=>({x,y,i,j})),position:{x:p.x,y:p.y}}))}catch(e){}}// Catalog shared by the realm and browser. A spawn keeps its position and ID.
 const beastIndex={"300,-100":56,"100,-300":57,"300,-500":58,"1300,300":59,"-500,1100":56,"1500,300":57,"1900,700":59,"1300,-500":61,"500,1700":60,"1700,1300":61,"-300,300":58,"390,95":4,"414,163":1,"438,231":2,"390,299":3,"414,367":0,"643,95":4,"595,163":1,"619,231":2,"643,299":3,"595,367":0,"530,60":36,"-1750,1370":37,"300,-300":5,"100,100":4,"100,300":3,"700,300":1,"900,100":0,"500,300":2,"700,-100":2,"700,-500":3,"-1700,-1100":11,"-1700,1100":10,"-1500,-300":9,"-1700,-700":7,"-1500,-500":6,"-900,-300":8,"-1300,-1500":8,"-1900,-500":9,"-1100,2300":7,"-900,300":10,"-900,-700":6,"-1300,1500":8,"-1484,210":9,"-1100,1300":7,"-1900,1100":10,"-1700,1700":6,"-900,-900":8,"-1500,-1100":9,"-1900,1900":7,"-1700,1900":10,"-900,-1300":6,"-1900,-700":8,"-1700,-1300":9,"-1100,300":7,"-1700,-1500":10,"-1500,-900":6,"1900,-1100":17,"1900,-900":16,"300,-700":15,"2700,-900":13,"-700,-700":12,"700,-700":14,"100,-700":14,"2100,-1500":15,"1700,-1300":13,"2100,-900":16,"1700,-1100":12,"1500,-1100":14,"2300,-100":23,"2700,-100":22,"1900,-300":21,"1900,1500":19,"2500,2300":18,"2300,1700":20,"2700,1700":20,"2700,-300":21,"2100,2100":19,"2300,900":22,"2900,100":18,"2100,1300":20,"2900,1100":21,"500,2300":29,"300,2100":28,"1100,2300":27,"1500,2100":25,"-700,2100":24,"500,2100":26,"-100,1700":26,"563,1944":27,"751,1951":25,"-500,2300":28,"600,2054":24,"-300,1900":26,"1100,2100":27,"1300,1900":25,"900,2100":28,"100,2100":24,"-100,2300":26,"900,1700":27,"733,2085":25,"-100,1900":28,"-300,2300":24,"500,1500":35,"-700,1300":34,"-700,-500":33,"700,1300":31,"1700,1100":30,"1700,1500":32,"-100,1300":32,"1700,2300":33,"1700,700":31,"1700,300":34,"-100,-500":30,"1100,300":32,"-300,-100":33,"-100,900":31,"-500,300":34,"300,1500":30,"1100,-300":32,"1700,2100":33,"-500,-100":31,"1500,900":34,"-700,-300":30};
@@ -3075,7 +3075,7 @@ function tailor(a,e,step,bob){
  bodyFrames.set(key,cv);return cv
 }
 // Every form uses the same metal, edge and heraldic mark as its inventory icon.
-function classArm(a,i,now,attack,stamp=false){
+function classArm(a,i,now,attack,stamp=false,loose=false){
  const h=heralds[a.race]||heralds.Human,[r,l,gem,slab]=pixelPen(g),p=dye116(i,h),[dark,mid,light,flag,glow]=p,ink='#161320';
  const elf=a.race==='Elf',dwarf=a.race==='Dwarf',orc=a.race==='Orc',chaos=a.race==='Chaosborn';
  const long=a.origin==='Warrior',bow=a.origin==='Ranger',mage=a.origin==='Mage',pal=a.origin==='Paladin',rare=i>=5;
@@ -3110,6 +3110,7 @@ function classArm(a,i,now,attack,stamp=false){
    if(rare)gem(3,7*s,glow);else r(2,7*s-1,3,2,glow)
   }
   if(i===23)for(let j of [-1,1])l(-2,j*12,3,-j*5,tip);
+  if(loose)return;
   l(-6-pull,0,8,0,'#ecb76f');for(let s of [-1,1]){l(5,2*s,9,0,tip,2);l(-6-pull,s*2,-3-pull,0,flag,2)}
   return
  }
@@ -3191,24 +3192,171 @@ function armIcon(a,i){
  let svg='<svg viewBox="'+[(left+right-size)/2,(top+bottom-size)/2,size,size].join(' ')+'" shape-rendering="crispEdges">'+Array.from(paths,([c,path])=>'<path fill="#'+c+'" d="'+path+'"/>').join('')+'</svg>';
  armIcons.set(key,svg);return svg
 }
-function knight(m,preview=false,insideStrike=0){
+// Attack events describe the animation only. Hit validation and cooldowns use the combat clock.
+// Motion offsets in milliseconds. Heavier heads take longer to lift than light and hooked blades.
+const liftTime=[0,3,9,-7,-5,6,8,1,12,-4,7,15,14,0,0,0,0,0,-8,-11,10,12,-7,-9,4,16];
+const raceStrokes={
+ Human:['#ffe39f',125,204],Elf:['#95ffca',96,182],Dwarf:['#ffad57',154,222],
+ Orc:['#ff895a',135,219],Duskwraith:['#9dceff',103,191],Chaosborn:['#ff5260',118,208]
+};
+function attackEvent(hero,gear,slot,at,x,y,tx,ty,chain=0,remote=false,ability=null){
+ const race=hero.race,job=hero.origin,i=gear[0],h=heralds[race]||heralds.Human;
+ const [mark,wind,contact]=raceStrokes[race]||raceStrokes.Human;
+ const form=i<0?'fist':i===11?'axe':job!=='Warrior'?(classModels[job]?.weapon||'sword'):
+  i===12?'sword':[20,25].includes(i)?'hammer':race==='Orc'||race==='Dwarf'||[8,21].includes(i)?'axe':'sword';
+ const a=ability||classSkills[job]?.[slot]||null;
+ const basic=!a,kind=a?.[5]||(form==='staff'?'spark':form==='bow'?'arrow':'strike');
+ const col=i<0?mark:dye116(i,h)[4],projectile=['spark','arrow','bolt'].includes(kind);
+ tx=Number.isFinite(tx)?tx:x;ty=Number.isFinite(ty)?ty:y;
+ const dx=tx-x,dy=ty-y,reach=Math.hypot(dx,dy),face=dx<0?-1:1;
+ const delivery=wind+(liftTime[i]||0)+(form==='hammer'||form==='axe'?13:form==='dagger'?-15:0);
+ return {x,y,tx,ty,at,job,race,i,form,slot,a,basic,kind,mark,col,projectile,reach,face,chain,remote,
+  angle:Math.atan2(dy,Math.abs(dx)||.001),release:delivery,land:contact+delivery-wind,
+  shoulder:h[1],wrist:race==='Dwarf'?-9:-13}
+}
+function myAttack(slot,now,x,y,tx,ty,ability=null){
+ const f=attackEvent(identity,equipment,slot,now,x,y,tx,ty,combo,false,ability);
+ skillFX.push(f);return f
+}
+function withinReach(o){
+ const d=Math.hypot(o.x-p.x,o.y-p.y);
+ if(d<(o.worldBoss?49:23))return true;
+ if(d>=103||equipment[0]<0||!['Mage','Ranger'].includes(identity.origin))return false;
+ if(o.worldBoss)return true;
+ if(o.band)return false;
+ return party?party.world:!crossesPeak(p.x,p.y,o.x,o.y)
+}
+function latestPose(list,now){
+ if(list)for(let j=list.length-1;j>=0;j--){
+  const f=list[j];if(!f.remote&&f.kind&&now-f.at<565)return f
+ }
+ return null
+}
+function attackPose(f,age){
+ if(!f||age<0||age>=565)return null;
+ const ramp=v=>Math.max(0,Math.min(1,v)),ease=t=>t*t*(3-2*t);
+ const {form,kind,release,land,angle,chain,race}=f;
+ const load=ease(ramp(age/release)),hit=ease(ramp((age-release)/(land-release)));
+ const rest=1-ease(ramp((age-land-38)/(527-land)));
+ const prep=load*(1-hit),drive=hit*rest,held=load*rest;
+ const rise=Math.sin(Math.PI*ramp(age/545)),snap=Math.sin(Math.PI*hit);
+ let dx=0,dy=0,lean=0,mx=0,my=0,spin=0,pull=0;
+ const guard=f.slot===2||kind==='ward',back=chain%2;
+ if(guard){
+  mx=-3*held;my=-5*held;spin=-.25*held;dy=f.job==='Mage'||f.job==='Paladin'?-3*rise:2*held;
+  if(kind==='smoke'){dx=-4*rise;lean=-.18*held}
+  if(f.job==='Ranger'){dx=-5*rise;spin=.56*held}
+  if(f.job==='Warrior')lean=.1*drive
+ }else if(kind==='shock'){
+  dx=5*drive-2*prep;lean=-.12*prep+.19*drive;my=-5*prep;spin=.68*drive;
+ }else if(kind==='meteor'||kind==='rain'||kind==='beam'||kind==='holy'||kind==='flare'){
+  const up=kind==='rain';
+  dy=-3*rise;my=-8*held;mx=2*held;lean=-.08*held;
+  spin=up?-1.08*held:-.36*prep+.23*drive;pull=up?prep:0
+ }else if(kind==='dash'||kind==='knives'){
+  dx=kind==='dash'?6*drive-3*prep:2*snap;
+  dy=2*prep-2*snap;lean=.17*drive;spin=kind==='dash'?1.5*drive:.5*prep+2.6*drive;
+  mx=5*drive;my=-5*prep-2*drive
+ }else if(kind==='arc'||kind==='storm'){
+  dx=2*rise;my=-4*rise;spin=-.45*prep+Math.PI*2*ease(ramp((age-release)/295));
+  lean=.1*Math.sin(spin)*rise
+ }else if(form==='bow'){
+  // The string draws toward the body, then springs home at release.
+  pull=load*(1-ramp((age-release)/38));spin=angle*held-.12*snap;
+  dx=-2*prep+drive;my=-2*held;mx=3*prep+4*drive;lean=-.085*prep+.055*drive
+ }else if(form==='staff'){
+  lean=-.08*prep+.1*drive;dy=-2*rise;my=-4*prep;
+  spin=-.22*prep+(.71+.43*angle)*drive;mx=2*drive
+ }else if(form==='dagger'||form==='fist'){
+  dx=5*drive-2*prep;lean=.19*drive;mx=7*drive;my=-3*prep+(back?-4:1)*drive;
+  spin=(back ? .9:-.4)*prep+(1.42+angle*.72)*drive
+ }else if(form==='hammer'||form==='axe'){
+  const hammer=form==='hammer';
+  dx=-2*prep+3*drive;dy=-3*prep+2*drive;lean=-.14*prep+.13*drive;
+  mx=2*snap;my=-6*prep-3*snap;
+  spin=-.48*prep+(hammer?1.92:1.65)*drive+.46*angle*drive
+ }else{
+  dx=3*drive-2*prep;lean=.16*drive-.09*prep;
+  mx=chain===2?6*drive:2*drive;my=(back?3:-4)*prep-3*drive;
+  spin=(back?1.85:-.37)*prep+((back ? .85:1.68)+angle*.65)*drive
+ }
+ // Race-specific footwork is additive to the weapon or spell motion.
+ switch(race){
+  case 'Human':mx+=2*drive;my-=snap;break;
+  case 'Elf':dy-=3*rise;dx+=2*snap;spin-=.17*prep;break;
+  case 'Dwarf':dy+=2*prep+drive;lean-=.09*prep;my-=3*prep;break;
+  case 'Orc':dx+=3*drive-2*prep;lean+=.09*drive;my+=2*drive;break;
+  case 'Duskwraith':dy-=4*rise;dx+=3*snap;lean-=.08*prep;break;
+  case 'Chaosborn':dy-=2*snap;spin+=.25*snap;mx+=2*prep;lean-=.06*prep;break
+ }
+ // Rest the weapon at its original angle on return, including reduced motion.
+ if(kind==='arc'||kind==='storm'){
+  if(realmMotion.matches)spin=.92*drive;
+  else spin-=Math.PI*2*Math.round(spin/(Math.PI*2))
+ }
+ if(f.i>=0){
+  const heft=liftTime[f.i]||0;
+  my-=heft*.14*prep;
+  if(form!=='bow')spin+=heft*.009*drive;
+  if(f.i===11||f.i===12)dx+=1.5*drive
+ }
+ const quiet=realmMotion.matches ? .43:1;
+ return {dx:Math.round(dx*quiet),dy:Math.round(dy*quiet),lean:lean*quiet,
+  mx:Math.round(mx*quiet),my:Math.round(my*quiet),spin:spin*quiet,pull,prep,drive,held}
+}
+function knight(m,preview=false,motion=null,now=performance.now()){
  const a=identity,h=heralds[a.race]||heralds.Human;
- const now=performance.now(),elapsed=now-(preview?insideStrike:strike),attack=(preview?insideStrike:strike)>0&&elapsed>=0&&elapsed<490?Math.sin(Math.PI*elapsed/490):0;
+ if(!preview&&!renderingPeer)motion=latestPose(skillFX,now);
+ const act=motion&&attackPose(motion,now-motion.at);
  const step=m?Math.round(Math.sin(phase)*(preview?1:strideWeight)*2):0,bob=Math.abs(step)===2?-1:0;
- const scale=preview?1:.86;
  g.save();g.imageSmoothingEnabled=false;
- if(!preview){g.translate(Math.round(cam.x)+Math.round(p.x-cam.x),Math.round(cam.y)+Math.round(p.y-cam.y));g.scale(dir*scale,scale);skillPose(now)}
+ if(!preview){
+  g.translate(Math.round(cam.x)+Math.round(p.x-cam.x),Math.round(cam.y)+Math.round(p.y-cam.y));
+  g.scale((act&&motion.slot!==2&&motion.reach>0?motion.face:dir)*.86,.86)
+ }
  g.fillStyle='#100e1c99';g.beginPath();g.ellipse(0,0,h[1]+5,3,0,0,7);g.fill();
- g.translate(Math.round(attack*3),0);
- g.drawImage(tailor(a,equipment,step,bob),-27,-53);
- const i=equipment[0];
+ if(act){g.translate(act.dx,act.dy);g.rotate(act.lean)}
+ const movingHand=act&&equipment[5]>=0&&(motion.kind==='shock'||motion.form==='dagger'&&motion.slot!==2||motion.job==='Mage'&&motion.slot!==-1);
+ const body=tailor(a,movingHand?[...equipment.slice(0,5),-1]:equipment,step,bob);
+ if(act&&a.race==='Duskwraith'&&!realmMotion.matches){
+  g.save();g.globalAlpha*=.25*act.held;g.drawImage(body,-34,-51);g.restore()
+ }
+ g.drawImage(body,-27,-53);
+ const i=equipment[0],v=i===11?'axe':classModel().weapon;
+ const wrist=(a.race==='Dwarf'?-9:-13)+bob-step;
+ const hx=h[1]+(v==='bow'?5:3)+(act?.mx||0),hy=wrist-(v==='bow'?3:0)+(act?.my||0);
+ if(act){
+  const [r,l,gem,slab]=pixelPen(g);
+  // Keep the gauntlet connected to the wrist through the anticipation and recovery.
+  l(h[1],wrist,hx,hy,'#191322',5);l(h[1],wrist,hx,hy,h[4],3);l(h[1],wrist-1,hx,hy-1,h[5]);
+  if(i<0){r(hx-2,hy-2,6,6,'#1b1423');r(hx-1,hy-1,4,4,racialModels[a.race]?.skin[a.skin]||'#ce9157')}
+  if(movingHand){
+   const p=dye116(equipment[5],h),left=-h[1]-2;
+   const shield=motion.kind==='shock',book=motion.job==='Mage';
+   const swing=shield?act.drive:book?act.held:Math.sin(Math.PI*Math.max(0,Math.min(1,(now-motion.at-143)/330)));
+   const X=left+Math.round((shield?17:book?-3:11)*swing),Y=wrist+step*2-(book?7:3)*swing;
+   l(left,wrist+2*step,X,Y,'#100f22',5);l(left,wrist+2*step,X,Y,h[5],3);
+   if(shield){
+    for(let j=-8;j<=8;j++){
+     const w=5-Math.max(0,Math.round(j*.6));
+     r(X-w-1,Y+j,2*w+3,1,p[2]);r(X-w,Y+j,2*w+1,1,p[0])
+    }
+    l(X-4,Y-3,X+4,Y-3,p[1],2);gem(X,Y,p[4])
+   }else if(book){
+    slab(X-4,Y-4,8,10,p);r(X-4,Y+4,7,1,'#fff0c8');gem(X,Y,p[4]);
+    for(let j=0;j<3;j++)r(X-4+4*j,Y-6-swing*(j%2?6:3),1,2,motion.mark)
+   }else{
+    g.save();g.translate(X,Y);g.rotate(-2.02*swing);
+    l(0,0,-5,9,'#151420',4);l(0,0,-5,9,p[2],2);l(-4,-2,1,1,p[1],2);gem(0,0,p[4]);g.restore()
+   }
+  }
+ }
  if(i>=0){
-  const y=(a.race==='Dwarf'?-11:-15)+bob+2-step;
-  const v=i===11?'axe':classModel().weapon;
-  g.translate(h[1]+(v==='bow'?5:3)+Math.round(attack*3),y-(v==='bow'?3:0));
-  g.rotate((v==='bow'||v==='staff'?0:.13)+step*.042+attack*(v==='bow'?-.09:v==='staff'?.55:1.55));
+  g.translate(hx,hy);
+  g.rotate((v==='bow'||v==='staff'?0:.13)+step*.042+(act?.spin||0));
   if(a.race==='Dwarf')g.scale(.87,.88);
-  classArm(a,i,now,attack);
+  const loose=act&&v==='bow'&&now-motion.at>motion.release+10&&now-motion.at<400&&motion.slot!==2;
+  classArm(a,i,now,act?.pull||0,false,loose);
   box(-2,-1,4,4,'#1b1423');box(-1,-1,3,2,h[8])
  }
  g.restore()
@@ -3393,7 +3541,7 @@ function inspectGear(j,i,equipped,wornGear=equipment,aHero=identity){
  const fx=gearEffect(j,i),count=wornGear.filter(q=>q===i).length+(equipped?0:1);
  const powers=i===12?['+20 Vitality','+20 Strength','+15% Critical chance']:['+10 Vitality','+12 Strength','+15% Critical chance · '+(set?procText(['pulse','ward','heal'][i-8],[2,4,8][i-8]):'')];
  return '<article class="artifact" style="--ink:'+rarityColors[i]+';--glow:'+rarityColors[i]+'44"><div class="relicTitle">'+kitIcon(j,i,aHero)+'<div><b><span>[T'+tier+']</span> '+itemLabel(j,i,aHero)+'</b><small>'+rarityNames[i]+' · '+slotNames[j]+' · Lv '+itemLevels[i]+'</small></div></div><div class="rstats">'+lines+'</div>'+
- (fx?'<p><strong>['+fx[0]+']</strong> '+fx[1]+'</p><small class="source">◆ '+fx[2]+'</small>':'<p class="verse">'+lore(j,i)+'</p>')+
+ (fx?'<p><strong>['+fx[0]+']</strong> '+fx[1]+'</p><small class="source">◆ '+fx[2]+'</small>':'<p class="verse">'+lore(j,i,aHero)+'</p>')+
  (set?'<div class="regalia"><b>'+(i===12?'Varkhul’s Eclipse':dungeonSets[i-8][0])+' · '+count+'/6 '+(equipped?'equipped':'after swap')+'</b>'+[2,4,6].map((v,k)=>'<div class="'+(v<=count?'lit':'')+'">'+(v<=count?'◆':'◇')+' '+v+' pc · '+powers[k]+'</div>').join('')+'</div>':'')+'</article>'
 }
 function dropSong(i){
@@ -3481,7 +3629,8 @@ function prize(o){
  townSave()
 }
 
-function itemStats(j,i){if(i>=18){const [,name,c,attack,crit,strength]=trophies[i-18];return {attack,crit,strength}}if(i>=13)return [{armor:12,vitality:19,block:4},{armor:7,strength:7,crit:5},{armor:8,vitality:12,leech:4},{armor:10,dodge:6,vitality:10},{armor:9,execute:12,crit:6}][i-13]||{};if(i===12)return j===0?{attack:88,crit:18,strength:14,execute:15}:{armor:j===4?13:26,vitality:18,strength:8,crit:6};if(i===11)return j===0?{attack:72,crit:15,strength:10}:{};if(i<0)return {};if(i>=8)return j===0?{attack:55,crit:12,leech:5}:{armor:j===4?9:18,vitality:12,strength:5};if(i===7)return j===0?{attack:95,crit:20,leech:12}: {armor:j===4?15:30,vitality:20,strength:8};let rank=[1,3,4,0,2,5,6,7,6,6,6,5,6][i],v={};if(j===0)v.attack=attackValues[i];else v.armor=j===4?Math.max(1,Math.floor(armorValues[i]/2)):armorValues[i];if(rank>=2)v[j===0?'crit':j===4?'dodge':'strength']=rank*2;if(rank>=3)v[j===0?'strength':j===5?'block':j===4?'crit':'vitality']=rank*2;if(rank>=4)v[j===0?'leech':j===4?'leech':'dodge']=rank;if(rank>=5)v[j===0?'execute':j===5?'block':'crit']=rank*3;if(rank===6)v[j===0?'leech':j===4?'dodge':'vitality']=18;return v}function totalStat(k){let n=equipment.reduce((n,i,j)=>n+(itemStats(j,i)[k]||0),0);let relics=equipment.filter(v=>v===12).length;if(relics>=2&&k==='vitality')n+=20;if(relics>=4&&k==='strength')n+=20;if(relics>=6&&k==='crit')n+=15;for(let i=8;i<11;i++){let c=equipment.filter(v=>v===i).length;if(c>=2&&k==='vitality')n+=10;if(c>=4&&k==='strength')n+=12;if(c>=6&&k==='crit')n+=15}return n}const talentPaths=[{name:'Iron Oath',nodes:[['Ironblood','◆','+15 maximum health'],['Stonewall','▣','Reduce incoming damage by 1'],['Unbroken','✚','Shield Guard lasts 1.5 seconds longer']]},{name:'Blood & Steel',nodes:[['Keen Edge','†','+4 attack power'],['Red Harvest','✦','Heal 2 health per successful strike'],['Executioner','⚔','Deal 30% extra damage to enemies below 25% health']]},{name:'Hollow Flame',nodes:[['Emberheart','✧','+3 attack power'],['Ashen Pulse','☀','Cleave deals 30% more damage'],['Soulfire','✹','+10% critical strike chance']]}];let learned=[];try{let v=JSON.parse(localStorage.getItem('darkwood.talents')||'[]');if(Array.isArray(v))learned=v.filter(x=>typeof x==='string'&&/^[0-2]:[0-2]$/.test(x))}catch(e){}function hasTalent(a,b){return learned.includes(a+':'+b)}function playerLevel(){return 1+Math.floor(Math.sqrt(stats.xp/50))}function talentPoints(){return Math.max(0,playerLevel()-1-learned.length)}const classTalentNames={Warrior:['Iron Oath','Blood & Steel','Hollow Flame','Ironblood','Stonewall','Unbroken','Keen Edge','Red Harvest','Executioner','Emberheart','Ashen Pulse','Soulfire'],Ranger:['Survival','Marksman','Wild Magic','Hardy Scout','Barkskin','Fleetfoot','True Aim','Forager','Kill Shot','Wild Bond','Volley','Eagle Eye'],Mage:['Abjuration','Evocation','Elemental','Mana Shell','Runic Skin','Aegis','Spell Focus','Soul Siphon','Shatter','Ember Core','Starfall','Arcane Surge'],Rogue:['Subtlety','Assassination','Shadowcraft','Survivor','Deflection','Escape Artist','Sharp Edge','Blood Pact','Fatal Strike','Nightblade','Blade Dance','Predator'],Paladin:['Protection','Retribution','Radiance','Sacred Heart','Bulwark','Sanctuary','Zeal','Grace','Final Judgment','Holy Fire','Radiant Pulse','Divine Wrath']};function activeTalentPaths(){let names=classTalentNames[identity.origin]||classTalentNames.Warrior;return talentPaths.map((p,a)=>({name:names[a],nodes:p.nodes.map((n,b)=>[names[3+a*3+b],n[1],['+15 maximum health','Reduce incoming damage by 1','Defensive skill lasts 1.5 seconds longer','+4 attack power','Heal 2 health per successful strike','Deal 30% extra damage below 25% health','+3 attack power',currentSkills()[1][0]+' deals 30% more damage','+10% critical strike chance'][a*3+b]])}))}function skillPose(now){if(renderingPeer)return;let f=skillFX[skillFX.length-1];if(!f||f.remote||now-f.at>600)return;let u=(now-f.at)/600,k=f.a[5],v=Math.sin(u*Math.PI);if(k==='dash'||k==='knives')g.transform(1,0,-.24*v,1,0,0);else if(['bolt','meteor','beam','heal','holy','ward'].includes(k)){g.translate(0,-3*v);g.scale(1+.06*v,1+.08*v)}else if(k==='arrow'||k==='rain')g.transform(1,0,.12*v,1,0,0)} function spellBook(){
+function itemStats(j,i){if(i>=18){const [,name,c,attack,crit,strength]=trophies[i-18];return {attack,crit,strength}}if(i>=13)return [{armor:12,vitality:19,block:4},{armor:7,strength:7,crit:5},{armor:8,vitality:12,leech:4},{armor:10,dodge:6,vitality:10},{armor:9,execute:12,crit:6}][i-13]||{};if(i===12)return j===0?{attack:88,crit:18,strength:14,execute:15}:{armor:j===4?13:26,vitality:18,strength:8,crit:6};if(i===11)return j===0?{attack:72,crit:15,strength:10}:{};if(i<0)return {};if(i>=8)return j===0?{attack:55,crit:12,leech:5}:{armor:j===4?9:18,vitality:12,strength:5};if(i===7)return j===0?{attack:95,crit:20,leech:12}: {armor:j===4?15:30,vitality:20,strength:8};let rank=[1,3,4,0,2,5,6,7,6,6,6,5,6][i],v={};if(j===0)v.attack=attackValues[i];else v.armor=j===4?Math.max(1,Math.floor(armorValues[i]/2)):armorValues[i];if(rank>=2)v[j===0?'crit':j===4?'dodge':'strength']=rank*2;if(rank>=3)v[j===0?'strength':j===5?'block':j===4?'crit':'vitality']=rank*2;if(rank>=4)v[j===0?'leech':j===4?'leech':'dodge']=rank;if(rank>=5)v[j===0?'execute':j===5?'block':'crit']=rank*3;if(rank===6)v[j===0?'leech':j===4?'dodge':'vitality']=18;return v}function totalStat(k){let n=equipment.reduce((n,i,j)=>n+(itemStats(j,i)[k]||0),0);let relics=equipment.filter(v=>v===12).length;if(relics>=2&&k==='vitality')n+=20;if(relics>=4&&k==='strength')n+=20;if(relics>=6&&k==='crit')n+=15;for(let i=8;i<11;i++){let c=equipment.filter(v=>v===i).length;if(c>=2&&k==='vitality')n+=10;if(c>=4&&k==='strength')n+=12;if(c>=6&&k==='crit')n+=15}return n}const talentPaths=[{name:'Iron Oath',nodes:[['Ironblood','◆','+15 maximum health'],['Stonewall','▣','Reduce incoming damage by 1'],['Unbroken','✚','Shield Guard lasts 1.5 seconds longer']]},{name:'Blood & Steel',nodes:[['Keen Edge','†','+4 attack power'],['Red Harvest','✦','Heal 2 health per successful strike'],['Executioner','⚔','Deal 30% extra damage to enemies below 25% health']]},{name:'Hollow Flame',nodes:[['Emberheart','✧','+3 attack power'],['Ashen Pulse','☀','Cleave deals 30% more damage'],['Soulfire','✹','+10% critical strike chance']]}];let learned=[];try{let v=JSON.parse(localStorage.getItem('darkwood.talents')||'[]');if(Array.isArray(v))learned=v.filter(x=>typeof x==='string'&&/^[0-2]:[0-2]$/.test(x))}catch(e){}function hasTalent(a,b){return learned.includes(a+':'+b)}function playerLevel(){return 1+Math.floor(Math.sqrt(stats.xp/50))}function talentPoints(){return Math.max(0,playerLevel()-1-learned.length)}const classTalentNames={Warrior:['Iron Oath','Blood & Steel','Hollow Flame','Ironblood','Stonewall','Unbroken','Keen Edge','Red Harvest','Executioner','Emberheart','Ashen Pulse','Soulfire'],Ranger:['Survival','Marksman','Wild Magic','Hardy Scout','Barkskin','Fleetfoot','True Aim','Forager','Kill Shot','Wild Bond','Volley','Eagle Eye'],Mage:['Abjuration','Evocation','Elemental','Mana Shell','Runic Skin','Aegis','Spell Focus','Soul Siphon','Shatter','Ember Core','Starfall','Arcane Surge'],Rogue:['Subtlety','Assassination','Shadowcraft','Survivor','Deflection','Escape Artist','Sharp Edge','Blood Pact','Fatal Strike','Nightblade','Blade Dance','Predator'],Paladin:['Protection','Retribution','Radiance','Sacred Heart','Bulwark','Sanctuary','Zeal','Grace','Final Judgment','Holy Fire','Radiant Pulse','Divine Wrath']};function activeTalentPaths(){let names=classTalentNames[identity.origin]||classTalentNames.Warrior;return talentPaths.map((p,a)=>({name:names[a],nodes:p.nodes.map((n,b)=>[names[3+a*3+b],n[1],['+15 maximum health','Reduce incoming damage by 1','Defensive skill lasts 1.5 seconds longer','+4 attack power','Heal 2 health per successful strike','Deal 30% extra damage below 25% health','+3 attack power',currentSkills()[1][0]+' deals 30% more damage','+10% critical strike chance'][a*3+b]])}))}
+function spellBook(){
  const book=ui('spellBook'),list=currentSkills();
  book.innerHTML='<summary>'+identity.origin+' spells &amp; skills</summary>';
  list.forEach((a,i)=>{
@@ -3499,7 +3648,7 @@ function itemStats(j,i){if(i>=18){const [,name,c,attack,crit,strength]=trophies[
   book.append(info)
  }
 }
-function renderTalents(){spellBook();ui('talentSheet').querySelector('h2').textContent=identity.origin+' talents';document.querySelector('#talentPoints').textContent='Level '+playerLevel()+' · '+talentPoints()+' unspent points';let grid=document.querySelector('#talentGrid');grid.innerHTML='';activeTalentPaths().forEach((path,a)=>{let col=document.createElement('div');col.className='talentPath';col.innerHTML='<h3>'+path.name+'</h3>';path.nodes.forEach((node,b)=>{if(b){let link=document.createElement('div');link.className='talentLink';col.appendChild(link)}let btn=document.createElement('button'),known=hasTalent(a,b);btn.className='talentNode'+(known?' learned':'');btn.innerHTML='<strong>'+node[1]+'</strong>'+node[0]+(playerLevel()<1+b*3?'<small>Level '+(1+b*3)+'</small>':'')+'<small>'+(known?'Learned':node[2])+'</small>';btn.disabled=known||!talentPoints()||playerLevel()<1+b*3||(b>0&&!hasTalent(a,b-1));btn.onclick=()=>{learned.push(a+':'+b);try{localStorage.setItem('darkwood.talents',JSON.stringify(learned))}catch(e){}document.querySelector('#talentDetail').textContent=node[0]+' learned: '+node[2];hud();renderTalents()};col.appendChild(btn)});grid.appendChild(col)})}document.querySelector('#talentOpen').onclick=()=>{ui('spellBook').open=false;renderTalents();ui('talentSheet').scrollTop=0;document.querySelector('#talentPanel').hidden=false};document.querySelector('#talentClose').onclick=()=>document.querySelector('#talentPanel').hidden=true;function attackRating(){return classModel().attack+(equipment[0]<0?4:attackValues[equipment[0]])+totalStat('strength')+(hasTalent(1,0)?4:0)+(hasTalent(2,0)?3:0)+upgrades*2}function maxHP(){return 100+classModel().hp+totalStat('vitality')+(hasTalent(0,0)?15:0)}function strikeDamage(o){let d=attackRating();if(Math.random()*100<totalStat('crit')+(hasTalent(2,2)?10:0)){d=Math.round(d*1.75);notice('Critical strike!')}if(o.hp<o.max*.25)d+=Math.round(d*(totalStat('execute')/100+(hasTalent(1,2)?.3:0)));stats.hp=Math.min(maxHP(),stats.hp+Math.floor(d*totalStat('leech')/100)+(hasTalent(1,1)?2:0));return d}function incomingDamage(now){if(blockOnce(now))return 0;if(now<skillWard)return 0;if(Math.random()*100<totalStat('dodge')+classModel().dodge)return 0;if(now<guardUntil&&equipment[5]>=0)return 1;let d=Math.max(2,9-Math.floor(armorRating()/4)-(hasTalent(0,1)?1:0));return Math.random()*100<totalStat('block')?Math.ceil(d/2):d}function owned(j,i){return i===0||i>=0&&equipment[j]===i||loot.includes(j+':'+i)}function dropLoot(){let roll=Math.random(),i=roll<.0001?6:roll<.005?5:roll<.20?4:roll<.55?3:-1;if(i<0)return;let j=Math.floor(Math.random()*6),key=j+':'+i;if(!loot.includes(key)){loot.push(key);notice('Found '+itemLabel(j,i))}}function lore(j,i){if(i>=13)return ['The silver thread was spun from the banners that survived the siege.','A coal still glows inside Noll’s clasp.','The briars drink from every wound.','The Pale Rider left no tracks in fresh snow.','The lantern went dark. Its threads still glow.'][i-13];if(i===12)return 'A fragment of Varkhul’s ancient eclipse-forged regalia. Exclusive to the Worldbreaker encounter. 2 pieces: +20 vitality; 4 pieces: +20 strength; 6 pieces: +15 critical strike.';if(j===0&&i===11)return 'A blackened great axe forged before the first kingdom. Ancient Fire: hits ignite enemies for 12 fire damage each second for 5 seconds. Further hits refresh the duration; fire does not stack.';if(i>=8)return dungeonSets[i-8][0]+' dungeon set. 2 pieces: +10 vitality. 4 pieces: +12 strength. 6 pieces: +15 critical chance.';if(i===7)return 'Forged beyond the boundaries of Darkwood by the Architect of the First Realm. Creator-exclusive artifact.';return ['Reliable equipment carried by woodland knights.','Tempered by the smiths of the northern watch.','Forged for the gilded guard before the fall.','Weathered by years of neglect and battle.','Crafted by the wardens who patrol the ancient woods.','A named treasure from the lost kingdom, remembered in song.','An artifact older than the kingdom itself. Its origin is lost to time.'][i]+' '+['A weapon for close combat.','Protects the torso.','Protects the head.','Protects the legs.','A mantle worn over armor.','Protects the bearer and enables shield abilities.'][j]}function armorRating(){return totalStat('armor')}function itemLabel(j,i,a=identity){
+function renderTalents(){spellBook();ui('talentSheet').querySelector('h2').textContent=identity.origin+' talents';document.querySelector('#talentPoints').textContent='Level '+playerLevel()+' · '+talentPoints()+' unspent points';let grid=document.querySelector('#talentGrid');grid.innerHTML='';activeTalentPaths().forEach((path,a)=>{let col=document.createElement('div');col.className='talentPath';col.innerHTML='<h3>'+path.name+'</h3>';path.nodes.forEach((node,b)=>{if(b){let link=document.createElement('div');link.className='talentLink';col.appendChild(link)}let btn=document.createElement('button'),known=hasTalent(a,b);btn.className='talentNode'+(known?' learned':'');btn.innerHTML='<strong>'+node[1]+'</strong>'+node[0]+(playerLevel()<1+b*3?'<small>Level '+(1+b*3)+'</small>':'')+'<small>'+(known?'Learned':node[2])+'</small>';btn.disabled=known||!talentPoints()||playerLevel()<1+b*3||(b>0&&!hasTalent(a,b-1));btn.onclick=()=>{learned.push(a+':'+b);try{localStorage.setItem('darkwood.talents',JSON.stringify(learned))}catch(e){}document.querySelector('#talentDetail').textContent=node[0]+' learned: '+node[2];hud();renderTalents()};col.appendChild(btn)});grid.appendChild(col)})}document.querySelector('#talentOpen').onclick=()=>{ui('spellBook').open=false;renderTalents();ui('talentSheet').scrollTop=0;document.querySelector('#talentPanel').hidden=false};document.querySelector('#talentClose').onclick=()=>document.querySelector('#talentPanel').hidden=true;function attackRating(){return classModel().attack+(equipment[0]<0?4:attackValues[equipment[0]])+totalStat('strength')+(hasTalent(1,0)?4:0)+(hasTalent(2,0)?3:0)+upgrades*2}function maxHP(){return 100+classModel().hp+totalStat('vitality')+(hasTalent(0,0)?15:0)}function strikeDamage(o){let d=attackRating();if(Math.random()*100<totalStat('crit')+(hasTalent(2,2)?10:0)){d=Math.round(d*1.75);notice('Critical strike!')}if(o.hp<o.max*.25)d+=Math.round(d*(totalStat('execute')/100+(hasTalent(1,2)?.3:0)));stats.hp=Math.min(maxHP(),stats.hp+Math.floor(d*totalStat('leech')/100)+(hasTalent(1,1)?2:0));return d}function incomingDamage(now){if(blockOnce(now))return 0;if(now<skillWard)return 0;if(Math.random()*100<totalStat('dodge')+classModel().dodge)return 0;if(now<guardUntil&&equipment[5]>=0)return 1;let d=Math.max(2,9-Math.floor(armorRating()/4)-(hasTalent(0,1)?1:0));return Math.random()*100<totalStat('block')?Math.ceil(d/2):d}function owned(j,i){return i===0||i>=0&&equipment[j]===i||loot.includes(j+':'+i)}function dropLoot(){let roll=Math.random(),i=roll<.0001?6:roll<.005?5:roll<.20?4:roll<.55?3:-1;if(i<0)return;let j=Math.floor(Math.random()*6),key=j+':'+i;if(!loot.includes(key)){loot.push(key);notice('Found '+itemLabel(j,i))}}function lore(j,i,hero=identity){if(i>=13)return ['The silver thread was spun from the banners that survived the siege.','A coal still glows inside Noll’s clasp.','The briars drink from every wound.','The Pale Rider left no tracks in fresh snow.','The lantern went dark. Its threads still glow.'][i-13];if(i===12)return 'A fragment of Varkhul’s ancient eclipse-forged regalia. Exclusive to the Worldbreaker encounter. 2 pieces: +20 vitality; 4 pieces: +20 strength; 6 pieces: +15 critical strike.';if(j===0&&i===11)return 'A blackened great axe forged before the first kingdom. Ancient Fire: hits ignite enemies for 12 fire damage each second for 5 seconds. Further hits refresh the duration; fire does not stack.';if(i>=8)return dungeonSets[i-8][0]+' dungeon set. 2 pieces: +10 vitality. 4 pieces: +12 strength. 6 pieces: +15 critical chance.';if(i===7)return 'Forged beyond the boundaries of Darkwood by the Architect of the First Realm. Creator-exclusive artifact.';return ['Reliable equipment carried by woodland knights.','Tempered by the smiths of the northern watch.','Forged for the gilded guard before the fall.','Weathered by years of neglect and battle.','Crafted by the wardens who patrol the ancient woods.','A named treasure from the lost kingdom, remembered in song.','An artifact older than the kingdom itself. Its origin is lost to time.'][i]+' '+[({Ranger:'A bow for ranged attacks.',Mage:'A focus for ranged magic.'}[hero.origin]||'A weapon for close combat.'),'Protects the torso.','Protects the head.','Protects the legs.','A mantle worn over armor.',({Ranger:'A quiver for your arrows.',Mage:'A grimoire of arcane spells.',Rogue:'A blade for the off hand.'}[hero.origin]||'A shield for the off hand.')][j]}function armorRating(){return totalStat('armor')}function itemLabel(j,i,a=identity){
  if(i<0)return 'Empty';
  if(i>4||![0,5].includes(j))return itemNames[j][i];
  const weapon={Mage:'focus staff',Paladin:'war hammer',Ranger:'longbow',Rogue:'dirk',Warrior:['Dwarf','Orc'].includes(a.race)?'war axe':null}[a.origin];
@@ -3638,7 +3787,7 @@ function openKit(view){
 document.getElementById('hud').onclick=()=>openKit('hero');
 document.getElementById('bag').onclick=()=>openKit('pack');
 panel.onclick=e=>{if(e.target===panel)panel.hidden=true};
-document.querySelector('#refresh').onclick=()=>{location.href=location.pathname+'?v=117&t='+Date.now()};c.onpointerdown=e=>{
+document.querySelector('#refresh').onclick=()=>{location.href=location.pathname+'?v=118&t='+Date.now()};c.onpointerdown=e=>{
  if(party&&!partyBusy&&!party.lost&&performance.now()-lastPacketAt>200){
   clearTimeout(partyTimer);partyTimer=setTimeout(()=>partyPost('pulse'),0)
  }
@@ -3799,7 +3948,7 @@ function talentName(path){return talentNames[identity.origin]?.[path]||'Power'}
 function talentMove(path){
  return [talentName(path),'',12000,[0,45,95][path],0,['ward','storm','flare'][path],path===0?'#89e8da':path===1?'#f17085':currentSkills()[1][6]]
 }
-function specialPath(){return hasTalent(2,2)?2:hasTalent(1,2)?1:hasTalent(0,2)?0:-1}document.querySelector('#special').onclick=()=>{let now=performance.now(),path=specialPath();if(path<0||now-specialAt<12000)return;specialAt=now;const a=talentMove(path);skillFX.push({x:p.x,y:p.y,a,at:now});notice(a[0]);if(path===0){guardUntil=now+5000;stats.hp=Math.min(maxHP(),stats.hp+20);}else{let targets=enemies.filter(o=>o.hp>0&&Math.hypot(o.x-p.x,o.y-p.y)<(path===2?95:45));for(let o of targets){damageEnemy(o,Math.round(attackRating()*(path===2?2:2.8)),now);if(o.hp<=0){o.dead=now;reward(o)}}}sound('hit');save();hud()};const townNPCs=[{x:465,y:575,name:'Mara',role:'Quest keeper'},{x:590,y:625,name:'Bram',role:'Blacksmith'},{x:350,y:690,name:'Elin',role:'Innkeeper'},{x:570,y:735,name:'Corvin',role:'Merchant'},{x:457,y:515,name:'Ser Aldric',role:'Guard'},{x:542,y:515,name:'Ser Rowan',role:'Guard'},{x:410,y:615,name:'Tessa',role:'Provisioner'},{x:570,y:670,name:'Ivar',role:'Armorer'}];const citizens=[{x:475,y:640,name:'Alys',role:'Villager'},{x:520,y:725,name:'Oswin',role:'Villager'},{x:450,y:710,name:'Nessa',role:'Villager'}];citizens[0].route=[[475,640],[475,615],[500,605],[520,620],[520,655],[475,655]];citizens[1].route=[[520,725],[520,750],[500,765],[480,750],[480,720]];citizens[2].route=[[450,710],[450,685],[465,675],[465,700]];townNPCs.push(...citizens);for(let n of townNPCs){n.baseX=n.x;n.baseY=n.y}let quest={stage:0,start:0},upgrades=0,bankCrowns=0,potions=0,explorerQuest=0;try{let v=JSON.parse(localStorage.getItem('darkwood.town')||'null');if(v){quest=v.quest||quest;upgrades=v.upgrades||0;bankCrowns=v.bankCrowns||0;potions=v.potions||0;explorerQuest=v.explorerQuest||0}}catch(e){}function townSave(){try{localStorage.setItem('darkwood.town',JSON.stringify({quest,upgrades,bankCrowns,potions,explorerQuest,materials:mats,dungeonClears,worldProgress}))}catch(e){}save();hud()}function inTown(x,y){return !!district(x,y)||!!capitalAt(x,y)||x>250&&x<645&&y>490&&y<795}function talkPortrait(n){let cv=document.querySelector('#talkPortrait'),old=g;g=cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,48,48);g.fillStyle='#b7a17b';g.fillRect(0,0,48,48);if(n){g.translate(24,49);g.scale(n.job===0||n.role==="Guard"?1.06:1.36,n.job===0||n.role==="Guard"?1.06:1.36);drawTownNPC({...n,x:0,y:0,walking:false,walkBlend:0,facing:1})}g=old}// Dialogue choices use textContent, including the player's chosen name.
+function specialPath(){return hasTalent(2,2)?2:hasTalent(1,2)?1:hasTalent(0,2)?0:-1}document.querySelector('#special').onclick=()=>{let now=performance.now(),path=specialPath();if(path<0||now-specialAt<12000)return;specialAt=now;const a=talentMove(path);myAttack(path+3,now,p.x,p.y,p.x,p.y,a);notice(a[0]);if(path===0){guardUntil=now+5000;stats.hp=Math.min(maxHP(),stats.hp+20);}else{let targets=enemies.filter(o=>o.hp>0&&Math.hypot(o.x-p.x,o.y-p.y)<(path===2?95:45));for(let o of targets){damageEnemy(o,Math.round(attackRating()*(path===2?2:2.8)),now);if(o.hp<=0){o.dead=now;reward(o)}}}sound('hit');save();hud()};const townNPCs=[{x:465,y:575,name:'Mara',role:'Quest keeper'},{x:590,y:625,name:'Bram',role:'Blacksmith'},{x:350,y:690,name:'Elin',role:'Innkeeper'},{x:570,y:735,name:'Corvin',role:'Merchant'},{x:457,y:515,name:'Ser Aldric',role:'Guard'},{x:542,y:515,name:'Ser Rowan',role:'Guard'},{x:410,y:615,name:'Tessa',role:'Provisioner'},{x:570,y:670,name:'Ivar',role:'Armorer'}];const citizens=[{x:475,y:640,name:'Alys',role:'Villager'},{x:520,y:725,name:'Oswin',role:'Villager'},{x:450,y:710,name:'Nessa',role:'Villager'}];citizens[0].route=[[475,640],[475,615],[500,605],[520,620],[520,655],[475,655]];citizens[1].route=[[520,725],[520,750],[500,765],[480,750],[480,720]];citizens[2].route=[[450,710],[450,685],[465,675],[465,700]];townNPCs.push(...citizens);for(let n of townNPCs){n.baseX=n.x;n.baseY=n.y}let quest={stage:0,start:0},upgrades=0,bankCrowns=0,potions=0,explorerQuest=0;try{let v=JSON.parse(localStorage.getItem('darkwood.town')||'null');if(v){quest=v.quest||quest;upgrades=v.upgrades||0;bankCrowns=v.bankCrowns||0;potions=v.potions||0;explorerQuest=v.explorerQuest||0}}catch(e){}function townSave(){try{localStorage.setItem('darkwood.town',JSON.stringify({quest,upgrades,bankCrowns,potions,explorerQuest,materials:mats,dungeonClears,worldProgress}))}catch(e){}save();hud()}function inTown(x,y){return !!district(x,y)||!!capitalAt(x,y)||x>250&&x<645&&y>490&&y<795}function talkPortrait(n){let cv=document.querySelector('#talkPortrait'),old=g;g=cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,48,48);g.fillStyle='#b7a17b';g.fillRect(0,0,48,48);if(n){g.translate(24,49);g.scale(n.job===0||n.role==="Guard"?1.06:1.36,n.job===0||n.role==="Guard"?1.06:1.36);drawTownNPC({...n,x:0,y:0,walking:false,walkBlend:0,facing:1})}g=old}// Dialogue choices use textContent, including the player's chosen name.
 const trades=[
  ['Ever had to turn someone away?','Once. A woman came in wearing my mother’s coat. Same brass buttons, same burn on the cuff. My mother was standing beside me on the wall.','What did you do?','Asked her to whistle. Mother never could. The thing on the road did it beautifully.'],
  ['Which flowers sell first?','The little blue ones. People tuck them in letters because the color lasts longer than the ink.','Who gets yours?','My sister. I send one every spring. She presses them into the pages of her atlas.'],
@@ -4788,7 +4937,7 @@ function fixture(f,seed){
 }
 function insideHero(m){
  g.save();g.translate(Math.round(roomP.x),Math.round(roomP.y));g.scale(roomP.facing||1,1);
- knight(m,true,dungeonRun?.slash||0);g.restore()
+ knight(m,true,latestPose(dungeonRun?.effects,performance.now()));g.restore()
 }
 function roomScene(a,now,dt){
  let step=dt*93,m=a.path.length>0;
@@ -5116,7 +5265,7 @@ function beginDepth(q,mode){
 }
 function descend(n){
  const d=dungeonRun,prev=d.level;
- d.level=n;d.sideAt=0;d.mark=null;d.order=null;d.route=[];d.effects=[];d.slash=0;d.hits=[];d.ready=false;d.team=[];
+ d.level=n;d.sideAt=0;d.mark=null;d.order=null;d.route=[];d.effects=[];d.hits=[];d.ready=false;d.team=[];
  d.floor=d.floors[n]??=makeDepth(d.kind,d.mode,n);
  roomP={x:200,y:prev>n&&prev<6?63:438,facing:1};roomT={...roomP};
  ui('interiorTitle').textContent=(n>5?sideNames[d.kind][n-6]:deepPlaces[d.kind][n]+' · '+(n+1)+'/6')+' · '+depthStyles[d.mode];
@@ -5152,7 +5301,7 @@ function takeDepth(d,v,now,offset){
  d.hits=d.hits.filter(c=>c[0]>v.ack);
  d.team=v.team.map(([id,x,y,strike])=>{
   const old=d.team.find(m=>m.id===id);
-  return {id,x,y,badge:old?.badge,px:old?.px??x,py:old?.py??y,swing:(strike||0)+offset}
+  return {id,x,y,badge:old?.badge,px:old?.px??x,py:old?.py??y,swing:strike?strike+offset:0,at:strike,motion:old?.at===strike?old?.motion:null}
  });
  const f=d.floor;
  f.hazard=v.hazard?{...v.hazard,at:v.hazard.at+offset}:null;
@@ -5272,10 +5421,10 @@ function dungeonSkill(i){
  if(!d||!d.ready||now<d.cds[i])return;
  let o=d.mark||survivors(d)[0];
  if(i<2&&(!o||equipment[0]<0||mobRange(o)>a[3]))return;
- d.cds[i]=now+a[2];d.effects.push({x:roomP.x,y:roomP.y,a,at:now,tx:o?.ex,ty:o?.ey});
- if(i<2){d.slash=now;roomP.facing=o.ex<roomP.x?-1:1}
+ d.cds[i]=now+a[2];d.effects.push(attackEvent(identity,equipment,i,now,roomP.x,roomP.y,o?.ex,o?.ey,d.seq%3));
+ if(i<2){roomP.facing=o.ex<roomP.x?-1:1}
  if(i===2){d.ward=now+2500;if(a[5]==='heal')stats.hp=Math.min(maxHP(),stats.hp+Math.ceil(maxHP()*.35))}
- else if(a[5]==='dash'&&depthWalk(d.floor,o.ex,o.ey+16)){roomP={x:o.ex,y:o.ey+16};d.route=[]}
+ else if(a[5]==='dash'&&depthWalk(d.floor,o.ex,o.ey+16)){roomP={x:o.ex,y:o.ey+16,facing:roomP.facing};d.route=[]}
  queueDepth(d,o,i)
 }
 function dungeonTick(now){
@@ -5298,8 +5447,8 @@ function dungeonTick(now){
   if(mobRange(o)<(['Mage','Ranger'].includes(identity.origin)?89:27)){
    d.route=[];roomP.facing=o.ex<roomP.x?-1:1;
    if(now>=d.next){
-    d.next=now+646;d.slash=now;queueDepth(d,o,-1);
-    if(equipment[0]>=0&&['Mage','Ranger'].includes(identity.origin))d.effects.push({x:roomP.x,y:roomP.y,a:currentSkills()[0],at:now,tx:o.ex,ty:o.ey})
+    d.next=now+646;queueDepth(d,o,-1);
+    d.effects.push(attackEvent(identity,equipment,-1,now,roomP.x,roomP.y,o.ex,o.ey,d.seq%3))
    }
   }else if(!d.route.length||now>d.repath){d.repath=now+540;d.route=delvePath(d.floor,roomP,o.ex,o.ey)}
  }
@@ -5356,9 +5505,18 @@ function depthOverlay(d,now){
  }
  for(const m of d.team){
   let q=party?.peers.find(q=>q.id===m.id);if(!q)continue;
-  g.save();g.translate(m.px,m.py);g.globalAlpha=.84;
-  paintSlotHero(g,q.look,0,0,.9);
-  if(now-m.swing<230){g.strokeStyle='#ffcf76';g.beginPath();g.arc(1,-13,20,0,2);g.stroke()}
+  // Dungeon packets carry a strike time, but no spell or target. Aim the equipped weapon at a nearby enemy.
+  if(!m.motion&&m.swing&&Math.abs(now-m.swing)<520){
+   let closest=null,dist=140;
+   for(const o of d.floor.mobs)if(o.hp>0){
+    const r=Math.hypot(o.ex-m.px,o.ey-m.py);
+    if(r<dist){closest=o;dist=r}
+   }
+   if(closest)m.motion=attackEvent(q.look.hero,q.look.gear,-1,m.swing,m.px,m.py,closest.ex,closest.ey,0,true)
+  }
+  g.save();g.globalAlpha=.84;
+  paintSlotHero(g,q.look,m.px,m.py,.9,m.motion,now);
+  if(m.motion&&now-m.swing<660)spellFrame(m.motion,now);
   g.restore()
  }
 }
@@ -5551,7 +5709,7 @@ function renderDungeon(now){
    if(f===roomP){
     insideHero(!!d.route.length);
     if(d.ward>now)pooledLight(f.x,f.y-14,25,'#69cfff',.55);
-    if(d.slash&&now-d.slash<230&&!['Mage','Ranger'].includes(identity.origin)){g.strokeStyle='#ffd697';g.lineWidth=2;g.beginPath();g.arc(f.x,f.y-14,21,now*.016,now*.016+2.7);g.stroke()}
+
    }else if(f.w){
     g.save();if(Math.abs(f.x-roomP.x)<33&&roomP.y<f.y&&roomP.y>f.y-88)g.globalAlpha=.47;
     deepColumn(d,f,t,now);g.restore()
@@ -5583,7 +5741,7 @@ function renderRoom(now){
  if(b.classList.contains('noWeapon')!==bare){b.classList.toggle('noWeapon',bare);b.title=a[0]+(bare?' · Equip a weapon':'');b.setAttribute('aria-label',b.title)}
  let timer=b.querySelector('small'),label=left?left+'s':bare?'—':'';if(timer.textContent!==label)timer.textContent=label}skillClass=identity.origin}function castClass(i){let now=performance.now(),a=currentSkills()[i];if(now-skillTimes[i]<a[2])return;if(warTarget&&rivalAction(now,i))return;if(i<2&&equipment[0]<0){notice('Equip a weapon first');return}let near=enemies.filter(o=>o.hp>0&&Math.hypot(o.x-p.x,o.y-p.y)<=(o.worldBoss?Math.max(50,a[3]):a[3])).sort((x,y)=>Math.hypot(x.x-p.x,x.y-p.y)-Math.hypot(y.x-p.x,y.y-p.y)),target=near.includes(foe)?foe:near[0];if(i<2&&!target){notice('No enemy in range');return}skillTimes[i]=now;
  if(i===2&&party?.world&&!battle)enqueueAction(null,now,i);
- let x=p.x,y=p.y,tx=target?.x??x,ty=target?.y??y;if(target&&i<2){dir=tx>=x?1:-1;attackBearing=Math.atan2(ty-y,tx-x)}skillFX.push({a,x,y,tx,ty,at:now});if(i===2){skillWard=now+(identity.origin==='Paladin'?1000:identity.origin==='Mage'?1800:2500)+(hasTalent(0,2)?1500:0);if(a[5]==='heal')stats.hp=Math.min(maxHP(),stats.hp+Math.ceil(maxHP()*.35))}else{if(a[5]==='dash'){let dx=tx-x,dy=ty-y,d=Math.hypot(dx,dy)||1,nx=tx-dx/d*18,ny=ty-dy/d*18;if(walkable(nx,ny)&&!crossesPeak(p.x,p.y,nx,ny)){p.x=nx;p.y=ny;t={...p}}}let targets=['arc','rain','meteor','knives','holy'].includes(a[5])?near.filter(o=>['rain','meteor'].includes(a[5])?Math.hypot(o.x-tx,o.y-ty)<38:true):[target];for(let o of targets){damageEnemy(o,Math.round(attackRating()*a[4]*(i===1&&hasTalent(2,1)?1.3:1)*(hasTalent(1,2)&&o.hp/o.max<.25?1.3:1)),now);if(!o.worldBoss){o.wind=0;o.next=now+650;}if(o.hp<=0){o.dead=now;reward(o)}}strike=now;pendingHit=null;if(foe&&foe.hp<=0){foe=null;t={...p}}}notice(a[0]);save();hud()}function drawClassFX(now){
+ let x=p.x,y=p.y,tx=target?.x??x,ty=target?.y??y;if(target&&i<2){dir=tx>=x?1:-1;}myAttack(i,now,x,y,tx,ty-(target?.worldBoss?22:0));if(i===2){skillWard=now+(identity.origin==='Paladin'?1000:identity.origin==='Mage'?1800:2500)+(hasTalent(0,2)?1500:0);if(a[5]==='heal')stats.hp=Math.min(maxHP(),stats.hp+Math.ceil(maxHP()*.35))}else{if(a[5]==='dash'){let dx=tx-x,dy=ty-y,d=Math.hypot(dx,dy)||1,nx=tx-dx/d*18,ny=ty-dy/d*18;if(walkable(nx,ny)&&!crossesPeak(p.x,p.y,nx,ny)){p.x=nx;p.y=ny;t={...p}}}let targets=['arc','rain','meteor','knives','holy'].includes(a[5])?near.filter(o=>['rain','meteor'].includes(a[5])?Math.hypot(o.x-tx,o.y-ty)<38:true):[target];for(let o of targets){damageEnemy(o,Math.round(attackRating()*a[4]*(i===1&&hasTalent(2,1)?1.3:1)*(hasTalent(1,2)&&o.hp/o.max<.25?1.3:1)),now);if(!o.worldBoss){o.wind=0;o.next=now+650;}if(o.hp<=0){o.dead=now;reward(o)}}strike=now;pendingHit=null;if(foe&&foe.hp<=0){foe=null;t={...p}}}notice(a[0]);save();hud()}function drawClassFX(now){
  skillFX=skillFX.filter(f=>now-f.at<900);
  for(const f of skillFX)spellFrame(f,now)
 }
@@ -5591,8 +5749,8 @@ function renderRoom(now){
 function spellFrame(f,now){
  let u=(now-f.at)/900;
  if(u<0||u>=1)return;
- const a=f.a,k=a[5],tint=a[6],ice='#e4feff',paper='#fff6c9',ink='#291d3b';
- const [r,l,gem]=pixelPen(g),turn=2*Math.PI,cos=Math.cos,sin=Math.sin;
+ const a=f.a,k=f.kind||a[5],tint=a?.[6]||f.col,ice='#e4feff',paper='#fff6c9',ink='#291d3b';
+ const [r,l]=pixelPen(g),turn=2*Math.PI,cos=Math.cos,sin=Math.sin;
  const calm=realmMotion.matches;
  g.save();g.globalAlpha*=Math.min(1,(1-u)*2.8)*(f.remote ? .65 : 1);
  if(calm){g.globalAlpha*=.68;u=.46}
@@ -5632,6 +5790,165 @@ function spellFrame(f,now){
   if(frost)r(-8,-1,5,2,ice);
   g.restore()
  }
+ // Keep a short race signature local to the point of release or impact.
+ function signature(X,Y,t,size=1){
+  if(!f.race||t<0||t>1)return;
+  const c=f.mark,d=3+8*t;
+  g.save();g.translate(Math.round(X),Math.round(Y));g.scale(size,size);
+  g.globalAlpha*=Math.sin(Math.PI*t)*.96;
+  switch(f.race){
+   case 'Human':
+    for(let s of [-1,1]){
+     l(s*d,-4,s*(d+4),0,c,2);l(s*d,4,s*(d+4),0,paper);
+     r(s*(d+6),-1,1,3,c)
+    }
+    l(0,-d-4,0,-d+1,paper,2);break;
+   case 'Elf':
+    for(let j=0;j<3;j++){
+     const a=j*turn/3+t*2,x=cos(a)*d*1.45,y=sin(a)*d;
+     l(x,y,x+4*cos(a+1),y+4*sin(a+1),'#49bc88',3);
+     l(x-2*cos(a+1),y-2*sin(a+1),x+6*cos(a+1),y+6*sin(a+1),c)
+    }break;
+   case 'Dwarf':
+    for(let s of [-1,1]){
+     l(s*d,-6,s*d,6,c,2);l(s*d,-6,s*(d+4),-2,paper,2);l(s*(d+4),-2,s*d,1,c);
+     r(s*(d+4),3,2,2,'#ffcd56')
+    }break;
+   case 'Orc':
+    for(let j=-1;j<=1;j++){
+     let x=j*5+(t-.5)*8;
+     l(x-3,6-j*2,x+4,-6-j*2,'#c23c25',3);l(x-2,4-j*2,x+5,-9-j*2,c)
+    }break;
+   case 'Duskwraith':
+    for(let j=0;j<3;j++){
+     const x=cos(2*j+t*4)*d*1.3,y=-t*11+j*4;
+     curve(x,y,3,4,t*3,t*3+4.1,'#9998ff',2);r(x,y-1,2,3,ice)
+    }break;
+   case 'Chaosborn':
+    for(let j=0;j<5;j++){
+     let a=j*turn/5+.4;
+     l(3*cos(a),3*sin(a),d*cos(a+.4),d*sin(a+.4),c,2);
+     l(d*cos(a+.4),d*sin(a+.4),(d+5)*cos(a),(d+5)*sin(a),'#ffb659')
+    }break
+  }
+  g.restore()
+ }
+ const age=now-f.at,clock=calm?275:age;
+ if(f.kind==='strike'){
+  const {face,angle,form,land,col,chain}=f;
+  let v=(clock-land+83)/213,hit=(clock-land)/230;
+  const heavy=form==='axe'||form==='hammer',edge=f.i===11?'#ff872d':col;
+  if(v>=0&&v<=1&&form!=='fist'){
+   g.save();g.scale(face,1);g.rotate(angle);g.globalAlpha*=Math.sin(Math.PI*v);
+   if(form==='dagger'){
+    const x=9+v*20;
+    for(let side of [1,-1]){
+     const y=side*(6-9*v);
+     l(x-11,y+5*side,x+5,y-side*4,'#a26dd5',3);l(x-9,y+5*side,x+6,y-side*4,ice)
+    }
+   }else if(form==='hammer'){
+    let x=8+13*v,y=-24+34*v;
+    for(let s of [-1,1])l(x-6,y-12,x+s*3,y,edge,2);
+    r(x-5,y-2,11,4,paper)
+   }else if(form==='sword'&&chain===2){
+    l(9,0,18+15*v,0,edge,4);l(15,0,20+15*v,0,ice,2)
+   }else{
+    if(chain===1&&!heavy)g.scale(1,-1);
+    const a=-1.18+v*2.66,R=heavy?27:23;
+    curve(0,0,R,R,a-1.2,a,edge,heavy?5:3);curve(0,0,R+1,R+1,a-.72,a+.04,paper,2);
+    if(heavy)for(let j=0;j<4;j++)r(cos(a-j*.27)*30,sin(a-j*.27)*30,2,2,edge)
+   }
+   g.restore()
+  }
+  if(hit>=0&&hit<1){
+   signature(tx,ty,hit);
+   g.save();g.globalAlpha*=1-hit;
+   if(form==='hammer'||f.race==='Dwarf'){
+    ring(tx,ty+10,5+14*hit,edge);
+    for(let s of [-1,1])l(tx+s*6,ty+10,tx+s*(6+9*hit),ty+10-8*sin(hit*3),col,2)
+   }else if(form==='fist')star(tx,ty,3,edge);
+   else burst(tx,ty,hit,edge,heavy?7:4);
+   if(f.i===11||f.i===7||f.i===12)for(let j=0;j<5;j++){
+    let x=tx+sin(j*7+hit*2)*6;
+    l(x,ty-16*hit+j,x+1,ty-16*hit+j+5,edge,2);r(x,ty-16*hit+j+4,1,2,paper)
+   }
+   g.restore()
+  }
+  g.restore();return
+ }
+ if(f.projectile){
+  const piercing=k==='arrow'&&!f.basic;
+  // Projectiles start at the drawn bowstring or staff focus. Short shots reach the target sooner.
+  const hand=f.shoulder+(f.form==='bow'?8:3),reach=f.reach;
+  const x0=f.face*Math.min(hand,Math.abs(tx)*.55+5),y0=f.wrist+15-(f.form==='staff'?19:f.form==='bow'?4:0);
+  const bend=f.race==='Elf'?13:f.race==='Dwarf'?2:f.race==='Orc'?4:8;
+  const start=f.release,duration=Math.max(100,Math.min(f.basic?204:302,76+reach*1.65)),v=(clock-start)/duration;
+  const affix=f.i===11?'#ff9d4e':f.i>=5?f.col:f.mark;
+  const spark=k==='spark',height=Math.min(bend,reach*.11);
+  if(v<0){
+   if(f.form!=='bow')star(x0,y0,2+Math.round(2*clock/start),affix);
+   g.restore();return
+  }
+  if(v<1){
+   const point=t=>{
+    const ripple=f.race==='Duskwraith'?4*sin(t*turn):f.race==='Chaosborn'?3*sin(t*turn*2):0;
+    return [x0+(tx-x0)*t,y0+(ty-y0)*t-height*sin(Math.PI*t)+ripple]
+   };
+   const [X,Y]=point(v),prev=point(v-.035),theta=Math.atan2(Y-prev[1],X-prev[0]);
+   for(let j=1;j<=5;j++){
+    const t=v-j*.064;if(t<0)break;
+    const [x,y]=point(t);
+    r(x,y+sin(j*3+v*7)*2,2,j%2+1,j%2?affix:tint)
+   }
+   if(f.form==='bow'){
+    const back=point(Math.max(0,v-.36));l(back[0],back[1],X,Y,affix+'99',2)
+   }
+   if(spark){r(X-4,Y-3,8,7,'#7350bc');r(X-3,Y-2,6,5,affix);star(X,Y,5,ice)}
+   else{
+    if(piercing)for(let s of [-1,1]){
+     const dx=cos(theta),dy=sin(theta);
+     l(X-dx*24+s*dy*4,Y-dy*24-s*dx*4,X+dx*3,Y+dy*3,'#8affbd',2)
+    }
+    missile(X,Y,theta,k)
+   }
+   signature(X,Y,v,.56)
+  }else{
+   const h=(clock-start-duration)/(f.basic?200:345);
+   if(h>=0&&h<1){
+    g.save();g.globalAlpha*=1-h*h;signature(tx,ty,h,.94);
+    if(k==='bolt'){
+     for(let i=0;i<6;i++){
+      let a=i*turn/6+.34,d=8+h*12,X=tx+cos(a)*d,Y=ty+sin(a)*d;
+      l(tx+cos(a)*4,ty+sin(a)*4,X,Y,'#489fe6',3);l(tx+cos(a)*4,ty+sin(a)*4,X,Y,ice);
+      for(let s of [-1,1])l(X-5*cos(a),Y-5*sin(a),X+4*cos(a+1.5*s),Y+4*sin(a+1.5*s),ice)
+     }
+    }else if(spark){burst(tx,ty,h,affix,5);star(tx,ty,4,ice)}
+    else{
+     const theta=Math.atan2(ty-y0,tx-x0);
+     l(tx-8*cos(theta),ty-8*sin(theta),tx+8*cos(theta),ty+8*sin(theta),affix,2);
+     if(piercing){
+      const d=11+26*h;
+      l(tx,ty,tx+d*cos(theta),ty+d*sin(theta),'#8affbd',3);
+      l(tx,ty,tx+d*cos(theta),ty+d*sin(theta),paper);
+      burst(tx,ty,h,tint,5)
+     }
+     star(tx,ty,piercing?5:3,tint)
+    }
+    g.restore()
+   }
+  }
+  g.restore();return
+ }
+ if(f.race){
+  // The spell retains its class silhouette. Ancestry changes the path and the release ornament.
+  if(f.slot>=0&&f.slot!==2&&clock<310){
+   const ox=f.face*(f.shoulder+4),oy=f.form==='staff'?-18:-6;
+   signature(ox,oy,clock/310,.8)
+  }
+  const atTarget=['shock','beam','dash','meteor','rain'].includes(k);
+  const delay=k==='meteor'?410:atTarget?260:124;
+  signature(atTarget?tx:0,atTarget?ty:-12,(clock-delay)/410,atTarget?1:.89)
+ }
  if(k==='arc'){
   for(let j of [0,1]){
    const a=u*9+j*Math.PI,d=21+u*20;
@@ -5645,39 +5962,32 @@ function spellFrame(f,now){
  }else if(k==='ward'){
   for(let j=0;j<3;j++){
    let a=u*4+j*turn/3,X=20*cos(a),Y=-2+14*sin(a);
-   if(f.a[0]==='Evasion'){
+   if(f.mark)r(X+cos(a)*5,Y+sin(a)*5,2,2,f.mark);
+   if(f.a[0]==='Evasion'||f.slot===3&&f.job==='Ranger'){
     curve(0,-1,22,17,a-1.1,a,tint,2);
     for(let n=0;n<4;n++)l(X-n,Y+n,X-n+1,Y+n+4,'#69ce86',2);
     l(X+3,Y-2,X-6,Y+10,paper)
-   }else if(f.a[0]==='Arcane Ward'){
+   }else if(f.a[0]==='Arcane Ward'||f.slot===3&&f.job==='Mage'){
     let b=a+turn/3;l(X,Y,20*cos(b),-2+14*sin(b),tint+'ab');
     for(let s of [-1,1]){l(X,Y-7,X+4*s,Y,ice);l(X+4*s,Y,X,Y+7,tint,2)}
     r(X-1,Y-4,3,9,'#975bde');r(X,Y-2,1,4,paper)
-   }else{curve(0,-2,20,14,a-1.5,a,'#9cd7eb',2);ward(X,Y,.8)}
+   }else if(f.slot===3&&f.job==='Rogue'){curve(X,Y,6,6,a,a+4,'#c89cf9',3)}
+   else if(f.slot===3&&f.job==='Paladin'){star(X,Y,5,'#ffcc66')}
+   else{curve(0,-2,20,14,a-1.5,a,'#9cd7eb',2);ward(X,Y,.8)}
   }
- }else if(k==='arrow'||k==='bolt'){
-  let v=Math.min(1,u*2.6),theta=Math.atan2(ty,tx);
-  if(v<1){
-   for(let j=0;j<6;j++)r(tx*v-j*cos(theta)*4,ty*v-j*sin(theta)*4+sin(j*2)*4,2,2,tint);
-   missile(tx*v,ty*v,theta,k)
-  }else if(k==='bolt'){
-   for(let i=0;i<6;i++){
-    let a=i*turn/6+.34,d=9+u*11,X=tx+cos(a)*d,Y=ty+sin(a)*d;
-    l(tx+cos(a)*5,ty+sin(a)*5,X,Y,'#489fe6',3);l(tx+cos(a)*5,ty+sin(a)*5,X,Y,ice);
-    for(let s of [-1,1])l(X-5*cos(a),Y-5*sin(a),X+4*cos(a+1.5*s),Y+4*sin(a+1.5*s),ice)
-   }
-  }else{burst(tx,ty,(u-.38)*1.6,tint);l(tx-7*cos(theta),ty-7*sin(theta),tx+18*cos(theta),ty+18*sin(theta),tint,2);star(tx,ty,4,paper)}
  }else if(k==='rain'){
   for(let j=0;j<9;j++){
    const v=Math.max(0,Math.min(1,u*2.3-j*.105)),X=tx+sin(j*4)*24,Y=ty+11+cos(j*5)*11;
-   if(v>0)missile(X-26*(1-v),Y-66*(1-v),1.2,'arrow');
+   const slant=(f.face||1)*({Human:22,Elf:36,Dwarf:9,Orc:17,Duskwraith:31,Chaosborn:j%2?32:-32}[f.race]??26);
+   if(v>0)missile(X-slant*(1-v),Y-66*(1-v),Math.atan2(66,slant),'arrow');
    if(v===1)r(X-3,Y,7,1,paper)
   }
  }else if(k==='meteor'){
-  const v=Math.min(1,u*2.1),X=tx-34*(1-v),Y=ty+9-70*(1-v);
+  const v=Math.min(1,u*2.1),fall=(f.face||1)*({Dwarf:5,Elf:49,Duskwraith:-27,Chaosborn:40,Orc:22}[f.race]??34);
+  const X=tx-fall*(1-v),Y=ty+9-70*(1-v);
   ring(tx,ty+11,26,'#ff763b');
   if(v<1){
-   for(let j=-2;j<=2;j++)l(X+j*3,Y,X-12+j*2,Y-24+Math.abs(j)*5,j%2?'#ff9822':'#d64325',4);
+   for(let j=-2;j<=2;j++)l(X+j*3,Y,X-fall*.35+j*2,Y-24+Math.abs(j)*5,j%2?'#ff9822':'#d64325',4);
    for(let j=0;j<4;j++)r(X-8+j*2,Y-8+j*2,16-j*4,16-j*4,['#932524','#fa5c23','#ffc544',paper][j])
   }else{
    burst(X,Y,(u-.47)*1.88,tint,14);
@@ -5725,7 +6035,11 @@ function spellFrame(f,now){
   let d=12+u*a[3];ring(0,6,d);
   for(let j=0;j<12;j++){
    let theta=turn*j/12+u*2,X=d*cos(theta),Y=d*sin(theta)*.65;
-   if(k==='storm'){l(X,Y,X-10*sin(theta),Y+10*cos(theta),tint,3);star(X,Y,2,paper)}
+   if(f.job==='Ranger'||f.job==='Rogue'){
+    if(j%2===0)missile(X,Y,theta,f.job==='Rogue'?'knives':'arrow')
+   }else if(f.job==='Paladin')star(X,Y,k==='storm'?3:5,paper);
+   else if(f.job==='Mage'){l(X,Y,X+9*cos(theta),Y+9*sin(theta),tint,3);r(X-1,Y-1,3,3,ice)}
+   else if(k==='storm'){l(X,Y,X-10*sin(theta),Y+10*cos(theta),tint,3);star(X,Y,2,paper)}
    else {l(X,Y,X+4,Y-12,tint,3);r(X,Y-4,2,5,paper)}
   }
  }
@@ -6760,19 +7074,6 @@ function clashFX(now){
   g.restore()
  }
 }
-function directionArc(now){
- const a=now-strike;if(!pendingHit&&a>360||a<100||a>360||strike<=0)return;
- const f=(a-100)/260,r=combo===2?29:23,angle=attackBearing;
- g.save();g.translate(p.x,p.y-14);g.rotate(angle);g.scale(1,combo===1?-1:1);
- const tone=({Mage:'#9edfff',Rogue:'#dda8ff',Ranger:'#a4e786',Paladin:'#ffde77',Warrior:'#ffbe77'})[identity.origin];
- for(let k=0;k<7;k++){
-  const a=-1.15+f*2.3-k*.075;
-  g.strokeStyle=tone;g.globalAlpha=.76*(1-k/7)*Math.sin(f*Math.PI);
-  g.lineWidth=k===0?2:1;g.beginPath();g.arc(0,0,r-k*.55,a-.42,a+.06);g.stroke()
- }
- g.restore()
-}
-let attackBearing=0;
 function huntLord(o,now){
  const style=o.band.style,t=now*.0035,walk=o.moving?Math.sin(o.stride):0,ink='#13141e',b=box,P=townPoly;
  const [a,mid,edge]=mantleColors[style],swing=Math.max(0,1-(now-(o.swing||-500))/410);
@@ -6867,8 +7168,10 @@ function peerMagic(m,last,now,serverNow){
  if(!m.active||room!==null||battle)return;
  const a=m.fx;
  if(a&&m.attackAt!==last?.attackAt&&Math.hypot(m.x-p.x,m.y-p.y)<365){
-  const fx=classSkills[m.role]?.[a.skill]||(m.role==='Mage'||m.role==='Ranger'?classSkills[m.role][0]:null);
-  if(fx)skillFX.push({a:fx,x:m.px,y:m.py,tx:a.x,ty:a.y,at:now,remote:true})
+  if(serverNow-m.attackAt<900){
+   m.motion=attackEvent(m.look.hero,m.look.gear,a.skill??-1,now,m.px,m.py,a.x,a.y,0,true);
+   skillFX.push(m.motion)
+  }
  }
  const cast=m.mercy;
  if(cast&&cast.at!==last?.mercy?.at&&serverNow-cast.at<2000&&Math.hypot(p.x-cast.x,p.y-cast.y)<95&&stats.hp<maxHP()){
@@ -7175,7 +7478,9 @@ function receiveParty(info,sent){
   m.face=m.face||last?.face||1;m.gait=last?.gait||0;m.blend=last?.blend||0;
   m.tapArea=jump?null:last.tapArea;m.startX=m.px;m.startY=m.py;m.start=now;m.span=Math.max(130,Math.min(490,now-(prev?.at||now)));
   m.swing=m.attackAt&&m.attackAt!==last?.attackAt&&info.now-m.attackAt<750||m.attacking&&!last?.attacking?now:last?.swing||0;
+  m.motion=jump?null:last?.motion;
   if(info.world)peerMagic(m,last,now,info.now);
+  if(m.swing===now&&m.motion?.at!==now)m.motion=attackEvent(m.look.hero,m.look.gear,-1,now,m.px,m.py,m.px+24*m.face,m.py,0,true);
   if(prev&&!last&&!info.world)notice(m.name+' joined your party');
   if(m.ping&&!mutedHeroes.has(m.id)&&m.ping.at!==last?.ping?.at)notice(m.name+' · '+signals[m.ping.kind])
  }
@@ -7297,13 +7602,13 @@ function partyBoss(now,dt){
  }
 }
 function paintPeer(m){
- const before={p,identity,equipment,phase,dir,strideWeight,strike,impactUntil,combo};
+ const before={p,identity,equipment,phase,dir,strideWeight,strike,combo};
  try{
   renderingPeer=true;p={x:m.px,y:m.py};identity=m.look.hero;equipment=m.look.gear;
-  dir=m.face;phase=m.gait;strideWeight=m.blend;strike=m.swing;impactUntil=0;combo=0;
-  knight(m.blend>.04)
+  dir=m.face;phase=m.gait;strideWeight=m.blend;strike=m.swing;combo=0;
+  knight(m.blend>.04,false,m.motion)
  }finally{
-  renderingPeer=false;({p,identity,equipment,phase,dir,strideWeight,strike,impactUntil,combo}=before)
+  renderingPeer=false;({p,identity,equipment,phase,dir,strideWeight,strike,combo}=before)
  }
 }
 function companions(objects,dt){
@@ -7375,6 +7680,7 @@ function lifeSync(l,old,now){
   const m={id,i,x,y,face,hp,max,level,act,flag,wins,at,tx,ty,forge,raider,side,name,race,role,bio,look,
    px:hop?x:prev.px,py:hop?y:prev.py,gait:prev?.gait||0,blend:hop?0:prev.blend,
    swing:at&&prev?.at!==at?now:prev?.swing||0};
+  m.motion=at&&prev?.at!==at?attackEvent(look.hero,look.gear,-1,now,m.px,m.py,tx,ty,0,true):prev?.motion;
   const changed=hop||x!==prev.x||y!==prev.y;
   // Duplicate polls during combat retain the active interpolation segment.
   m.sx=changed?m.px:prev.sx;m.sy=changed?m.py:prev.sy;
@@ -7557,10 +7863,10 @@ function rivalAction(now,slot=-1){
  t={...p};
  if(slot<0&&now-strike<730)return true;
  if(equipment[0]<0&&slot!==2){warTarget='';notice('Equip a weapon first');return true}
- dir=q.x<p.x?-1:1;attackBearing=Math.atan2(q.y-p.y,q.x-p.x);
+ dir=q.x<p.x?-1:1;
  if(slot!==2){strike=now;combo=(combo+1)%3}
  if(slot>=0)skillTimes[slot]=now;
- if(slot>=0||ranged)skillFX.push({at:now,x:p.x,y:p.y,tx:q.x,ty:q.y-14,a:a||currentSkills()[0]});
+ myAttack(slot,now,p.x,p.y,q.x,q.y);
  enqueueAction({rival:q.id},now,slot);return true
 }
 function warFrame(now){
@@ -7655,11 +7961,7 @@ function drawCompany(objects,dt,now){
    }
    if(liveDist(m)<13)g.globalAlpha=.45;
    paintPeer(m);g.globalAlpha=1;
-   const u=(now-m.swing)/290;
-   if(m.swing&&u<1&&u>=0&&m.at){
-    const hx=x+(m.tx-x)*u,hy=y-19+(m.ty-y)*u-5*Math.sin(u*3.14);
-    box(hx-2,hy-2,5,5,col);box(hx-1,hy-1,3,3,'#ffe9af')
-   }
+   if(m.motion&&now-m.motion.at<700&&m.at)spellFrame(m.motion,now);
    if(selected||m.raider||!m.flag&&(near||m.hp<m.max)&&!(l.raid?.phase==='attack'&&liveDist(m,l.raid)<72)){
     g.font='bold 9px Georgia';g.textAlign='center';
     const len=Math.ceil(g.measureText(label).width)+8;
@@ -7856,8 +8158,8 @@ function frame(now){
   const x=o.x+dt*dx/e*13,y=o.y+dt*dy/e*13;
   if(walkable(x,y)&&!inTown(x,y)){o.x=x;o.y=y;o.moving=true}
  }
- if(o.wind){if(now>=o.wind){o.wind=0;o.next=now+(o.kind===4?1900:1100);if(o.kind===3&&d<100){launchArrows(o,p.x,p.y,now)}else if(o.rootMark&&['Roots','Siphon','Rupture'].includes(be?.move)?Math.hypot(p.x-o.rootMark.x,p.y-o.rootMark.y)<(be.move==='Rupture'?36:26):d<spec[3]+5){if(be?.move==='Siphon')o.hp=Math.min(o.max,o.hp+8);stats.hp=Math.max(0,stats.hp-Math.round(incomingDamage(now)*spec[5]/9));sound('hurt');notice(o.name+' strike!');if(!stats.hp){p.x=500;p.y=556;t={...p};foe=null;pendingHit=null;stats.hp=maxHP()}save();hud()}}}else if(d<spec[3]&&now>o.next){o.wind=now+spec[4];if(o.kind===4||o.beast?.move==='Rupture'||o.beast?.move==='Siphon')o.rootMark={x:p.x,y:p.y}}else if(d>spec[3]-2&&d<110){o.moving=true;let nx=o.x+dx/d*dt*spec[2],ny=o.y+dy/d*dt*spec[2];for(let other of enemies){if(other===o||other.hp<=0)continue;let ax=nx-other.x,ay=ny-other.y,ad=Math.hypot(ax,ay);if(ad<17&&ad>.01){nx+=ax/ad*(17-ad)*.35;ny+=ay/ad*(17-ad)*.35}}if(!inTown(nx,ny)&&Math.hypot(nx-p.x,ny-p.y)>15&&walkable(nx,ny)){o.x=nx;o.y=ny}}}for(let i=arrows.length-1;i>=0;i--){let q=arrows[i];q.x+=q.dx*dt;q.y+=q.dy*dt;if(inTown(p.x,p.y)){arrows.splice(i,1);continue}if(Math.hypot(q.x-p.x,q.y-(p.y-15))<9){stats.hp=Math.max(0,stats.hp-incomingDamage(now));if(!stats.hp){p.x=500;p.y=556;t={...p};foe=null;pendingHit=null;stats.hp=maxHP()}save();hud();arrows.splice(i,1)}else if(now-q.t>1400)arrows.splice(i,1)}if(collectTarget&&Math.hypot(p.x-collectTarget.x,p.y-collectTarget.y)<(chests.includes(collectTarget)?20:90)){let q=collectTarget;if(chests.includes(q)){q.open=true;if(q.site)openedSites.add(q.site);stats.gold+=25;scatter(q.x,q.y,Math.floor(Math.random()*6),4,now);notice('Chest opened · 25 crowns')}else if(groundLoot.includes(q))viewDrop(q);collectTarget=null;t={...p};save();hud()}if(foe&&foe.hp<=0){foe=null;pendingHit=null}warFrame(now);if(foe&&foe.hp>0)t={x:foe.x,y:foe.y};if(foe&&Math.hypot(foe.x-p.x,foe.y-p.y)<(party&&['Mage','Ranger'].includes(identity.origin)&&(foe.worldBoss||party.world&&!foe.band)?103:foe.worldBoss?49:23)){t={...p};if(now-strike>720){strike=now;combo=(combo+1)%3;dir=foe.x>=p.x?1:-1;attackBearing=Math.atan2(foe.y-p.y,foe.x-p.x);pendingHit=foe}if(pendingHit===foe&&now-strike>=205){pendingHit=null;flash=now+150;impactUntil=now+55;foe.hitUntil=now+230;
- if(party&&(foe.worldBoss||party.world&&!foe.band)&&['Mage','Ranger'].includes(identity.origin))skillFX.push({at:now,x:p.x,y:p.y,tx:foe.x,ty:foe.y-(foe.worldBoss?22:0),a:currentSkills()[0]});
+ if(o.wind){if(now>=o.wind){o.wind=0;o.next=now+(o.kind===4?1900:1100);if(o.kind===3&&d<100){launchArrows(o,p.x,p.y,now)}else if(o.rootMark&&['Roots','Siphon','Rupture'].includes(be?.move)?Math.hypot(p.x-o.rootMark.x,p.y-o.rootMark.y)<(be.move==='Rupture'?36:26):d<spec[3]+5){if(be?.move==='Siphon')o.hp=Math.min(o.max,o.hp+8);stats.hp=Math.max(0,stats.hp-Math.round(incomingDamage(now)*spec[5]/9));sound('hurt');notice(o.name+' strike!');if(!stats.hp){p.x=500;p.y=556;t={...p};foe=null;pendingHit=null;stats.hp=maxHP()}save();hud()}}}else if(d<spec[3]&&now>o.next){o.wind=now+spec[4];if(o.kind===4||o.beast?.move==='Rupture'||o.beast?.move==='Siphon')o.rootMark={x:p.x,y:p.y}}else if(d>spec[3]-2&&d<110){o.moving=true;let nx=o.x+dx/d*dt*spec[2],ny=o.y+dy/d*dt*spec[2];for(let other of enemies){if(other===o||other.hp<=0)continue;let ax=nx-other.x,ay=ny-other.y,ad=Math.hypot(ax,ay);if(ad<17&&ad>.01){nx+=ax/ad*(17-ad)*.35;ny+=ay/ad*(17-ad)*.35}}if(!inTown(nx,ny)&&Math.hypot(nx-p.x,ny-p.y)>15&&walkable(nx,ny)){o.x=nx;o.y=ny}}}for(let i=arrows.length-1;i>=0;i--){let q=arrows[i];q.x+=q.dx*dt;q.y+=q.dy*dt;if(inTown(p.x,p.y)){arrows.splice(i,1);continue}if(Math.hypot(q.x-p.x,q.y-(p.y-15))<9){stats.hp=Math.max(0,stats.hp-incomingDamage(now));if(!stats.hp){p.x=500;p.y=556;t={...p};foe=null;pendingHit=null;stats.hp=maxHP()}save();hud();arrows.splice(i,1)}else if(now-q.t>1400)arrows.splice(i,1)}if(collectTarget&&Math.hypot(p.x-collectTarget.x,p.y-collectTarget.y)<(chests.includes(collectTarget)?20:90)){let q=collectTarget;if(chests.includes(q)){q.open=true;if(q.site)openedSites.add(q.site);stats.gold+=25;scatter(q.x,q.y,Math.floor(Math.random()*6),4,now);notice('Chest opened · 25 crowns')}else if(groundLoot.includes(q))viewDrop(q);collectTarget=null;t={...p};save();hud()}if(foe&&foe.hp<=0){foe=null;pendingHit=null}warFrame(now);if(foe&&foe.hp>0)t={x:foe.x,y:foe.y};if(foe&&withinReach(foe)){t={...p};if(now-strike>720){strike=now;combo=(combo+1)%3;dir=foe.x>=p.x?1:-1;pendingHit=foe;myAttack(-1,now,p.x,p.y,foe.x,foe.y-(foe.worldBoss?22:0))}if(pendingHit===foe&&now-strike>=205){pendingHit=null;foe.hitUntil=now+230;
+
  damageEnemy(foe,strikeDamage(foe),now);if(foe.hp<=0){let lastKind=foe.kind;foe.dead=now;const wasBoss=foe.worldBoss||foe.band;reward(foe);foe=null;if(!wasBoss)notice('+'+[25,45,20,30,90,200][lastKind]+' XP · +'+[8,15,6,10,30,80][lastKind]+' crowns')}if(stats.hp===0){p.x=500;p.y=556;t={...p};foe=null;stats.hp=maxHP();notice('Returned to the woodland entrance')}save();hud()}}followTrip(now);const oldX=p.x,oldY=p.y;let dx=t.x-p.x,dy=t.y-p.y,d=Math.hypot(dx,dy),m=d>2;if(m){let step=Math.min(d,90*dt),nx=p.x+dx/d*step,ny=p.y+dy/d*step;if(walkable(nx,ny)){p.x=nx;p.y=ny}else if(Math.abs(nx-p.x)>.001&&walkable(nx,p.y)){p.x=nx}else if(Math.abs(ny-p.y)>.001&&walkable(p.x,ny)){p.y=ny}else{let moved=false;for(let angle of [.65,-.65,1.25,-1.25]){let a=Math.atan2(dy,dx)+angle,xx=p.x+Math.cos(a)*step,yy=p.y+Math.sin(a)*step;if(Math.hypot(xx-t.x,yy-t.y)<d-.001&&walkable(xx,yy)){p.x=xx;p.y=yy;moved=true;break}}if(!moved){if(trip){stopTrip();notice('Path blocked · move closer')}t={...p}}}}
  const mx=p.x-oldX,my=p.y-oldY,travel=Math.hypot(mx,my);
  const advance=travel/6;
@@ -7877,7 +8179,7 @@ if(cam.x<730&&cam.x+w>200&&cam.y<850&&cam.y+h>405){objects.push(...marketStalls.
   g.strokeStyle='#8effe4';g.beginPath();g.ellipse(0,0,14,5,0,0,Math.PI*2);g.stroke();
   townPoly([[-4,8],[0,11],[4,8]],'#fff4bd');g.restore()
  }
- knight(m);drawClassFX(now);if(now-bashAt<420){let u=(now-bashAt)/420;g.save();g.globalAlpha=Math.sin(u*Math.PI);g.strokeStyle='#e1c88d';g.lineWidth=2;g.beginPath();g.ellipse(p.x-dir*10,p.y-13,5+u*15,8+u*9,0,0,Math.PI*2);g.stroke();g.restore()}if(now-cleaveAt<520){let u=(now-cleaveAt)/520;g.save();g.globalAlpha=1-u;g.strokeStyle='#f7dda0';g.lineWidth=3;g.beginPath();g.ellipse(p.x,p.y-12,12+u*32,8+u*18,0,u*6, u*6+4.7);g.stroke();g.restore()}if(now<guardUntil){g.save();g.strokeStyle='#b7d8df';g.globalAlpha=.45+.2*Math.sin(now*.012);g.lineWidth=2;g.beginPath();g.ellipse(p.x,p.y-13,15,21,0,0,Math.PI*2);g.stroke();g.restore()}if(now<flash){g.strokeStyle=equipment[0]===12?'#ff3657':equipment[0]===11?'#ff8128':equipment[0]===7?'#55e6ce':'#f1d6a0';g.lineWidth=2;g.beginPath();let progress=1-(flash-now)/150;g.globalAlpha=Math.max(0,1-progress);g.arc(p.x+dir*4,p.y-16,combo===2?13:23,dir===1?-1.4:1.8,dir===1?1.2:4.4);g.stroke();for(let j=0;j<7;j++){let a=j*.8,dist=progress*13;box(p.x+dir*15+Math.cos(a)*dist,p.y-12+Math.sin(a)*dist,1,1,'#ffe1a0')}g.globalAlpha=1}}});objects.sort((a,b)=>a.y-b.y).forEach(o=>o.draw());doorLights(now);watchFX(now);clashFX(now);directionArc(now);if(warp){let age=now-warp.at,f=age<420?age/420:1-(age-420)/480;g.save();g.globalAlpha=Math.max(0,f)*.8;g.strokeStyle='#c6b4ee';g.lineWidth=1;for(let j=0;j<3;j++){g.beginPath();g.ellipse(p.x,p.y-3,12+j*5+f*4,5+j*2,0,0,Math.PI*2);g.stroke()}for(let j=0;j<14;j++){let a=j*2.4+age*.002;box(p.x+Math.cos(a)*18,p.y-((j*7+age*.06)%40),2,2,'#e2d4ff')}g.restore()}forestLeaves(now,dt);for(let q of arrows){g.strokeStyle='#d2bd87';g.lineWidth=1;g.beginPath();g.moveTo(q.x,q.y);g.lineTo(q.x-q.dx*.07,q.y-q.dy*.07);g.stroke()}for(let i=numbers.length-1;i>=0;i--){let q=numbers[i],age=now-q.t;if(age>850){numbers.splice(i,1);continue}g.globalAlpha=1-age/850;g.font='bold 9px Georgia';g.textAlign='center';g.fillStyle=q.fire?'#ff9c43':'#f0d4a0';g.fillText(q.v,q.x,q.y-age*.022)}g.globalAlpha=1;g.restore();for(let i=0;i<3;i++){let x=w*(.2+i*.3)+Math.sin(now*.00015+i)*20,y=h*(.25+i*.28);let mist=g.createRadialGradient(x,y,0,x,y,Math.max(w,h)*.36);mist.addColorStop(0,'rgba(155,177,151,.035)');mist.addColorStop(1,'rgba(155,177,151,0)');g.fillStyle=mist;g.fillRect(0,0,w,h)}let glow=g.createRadialGradient(w*.35,h*.25,0,w*.35,h*.25,Math.max(w,h)*.7);glow.addColorStop(0,'rgba(245,194,106,.035)');glow.addColorStop(1,'rgba(219,196,126,0)');g.fillStyle=glow;g.fillRect(0,0,w,h);let shade=g.createRadialGradient(w/2,h/2,Math.min(w,h)*.32,w/2,h/2,Math.max(w,h)*.67);shade.addColorStop(0,'rgba(10,20,15,0)');shade.addColorStop(1,'rgba(5,10,22,.28)');g.fillStyle=shade;g.fillRect(0,0,w,h);let night=(1-Math.cos(now/240000*Math.PI*2))/2;g.fillStyle='rgba(17,22,58,'+(night*.23)+')';g.fillRect(0,0,w,h);drawWay(now);drawWeather(now);if(biome(p.x,p.y)===6)ambientSky(now);drawMinimap(now);trackQuest();updatePlates();heroTags();if(now-(frame.savedAt||0)>5000){frame.savedAt=now;save();window.dwSlots.save();try{localStorage.setItem('darkwood.wilderness',JSON.stringify({discoveries:[...discoveries],opened:[...openedSites],visited:[...visited]}))}catch(e){}}requestAnimationFrame(frame)}// A cached, seeded panorama. Only sparks, bats, fire and reflections change per frame.
+ knight(m);drawClassFX(now);if(now-bashAt<420){let u=(now-bashAt)/420;g.save();g.globalAlpha=Math.sin(u*Math.PI);g.strokeStyle='#e1c88d';g.lineWidth=2;g.beginPath();g.ellipse(p.x-dir*10,p.y-13,5+u*15,8+u*9,0,0,Math.PI*2);g.stroke();g.restore()}if(now-cleaveAt<520){let u=(now-cleaveAt)/520;g.save();g.globalAlpha=1-u;g.strokeStyle='#f7dda0';g.lineWidth=3;g.beginPath();g.ellipse(p.x,p.y-12,12+u*32,8+u*18,0,u*6, u*6+4.7);g.stroke();g.restore()}if(now<guardUntil){g.save();g.strokeStyle='#b7d8df';g.globalAlpha=.45+.2*Math.sin(now*.012);g.lineWidth=2;g.beginPath();g.ellipse(p.x,p.y-13,15,21,0,0,Math.PI*2);g.stroke();g.restore()}}});objects.sort((a,b)=>a.y-b.y).forEach(o=>o.draw());doorLights(now);watchFX(now);clashFX(now);if(warp){let age=now-warp.at,f=age<420?age/420:1-(age-420)/480;g.save();g.globalAlpha=Math.max(0,f)*.8;g.strokeStyle='#c6b4ee';g.lineWidth=1;for(let j=0;j<3;j++){g.beginPath();g.ellipse(p.x,p.y-3,12+j*5+f*4,5+j*2,0,0,Math.PI*2);g.stroke()}for(let j=0;j<14;j++){let a=j*2.4+age*.002;box(p.x+Math.cos(a)*18,p.y-((j*7+age*.06)%40),2,2,'#e2d4ff')}g.restore()}forestLeaves(now,dt);for(let q of arrows){g.strokeStyle='#d2bd87';g.lineWidth=1;g.beginPath();g.moveTo(q.x,q.y);g.lineTo(q.x-q.dx*.07,q.y-q.dy*.07);g.stroke()}for(let i=numbers.length-1;i>=0;i--){let q=numbers[i],age=now-q.t;if(age>850){numbers.splice(i,1);continue}g.globalAlpha=1-age/850;g.font='bold 9px Georgia';g.textAlign='center';g.fillStyle=q.fire?'#ff9c43':'#f0d4a0';g.fillText(q.v,q.x,q.y-age*.022)}g.globalAlpha=1;g.restore();for(let i=0;i<3;i++){let x=w*(.2+i*.3)+Math.sin(now*.00015+i)*20,y=h*(.25+i*.28);let mist=g.createRadialGradient(x,y,0,x,y,Math.max(w,h)*.36);mist.addColorStop(0,'rgba(155,177,151,.035)');mist.addColorStop(1,'rgba(155,177,151,0)');g.fillStyle=mist;g.fillRect(0,0,w,h)}let glow=g.createRadialGradient(w*.35,h*.25,0,w*.35,h*.25,Math.max(w,h)*.7);glow.addColorStop(0,'rgba(245,194,106,.035)');glow.addColorStop(1,'rgba(219,196,126,0)');g.fillStyle=glow;g.fillRect(0,0,w,h);let shade=g.createRadialGradient(w/2,h/2,Math.min(w,h)*.32,w/2,h/2,Math.max(w,h)*.67);shade.addColorStop(0,'rgba(10,20,15,0)');shade.addColorStop(1,'rgba(5,10,22,.28)');g.fillStyle=shade;g.fillRect(0,0,w,h);let night=(1-Math.cos(now/240000*Math.PI*2))/2;g.fillStyle='rgba(17,22,58,'+(night*.23)+')';g.fillRect(0,0,w,h);drawWay(now);drawWeather(now);if(biome(p.x,p.y)===6)ambientSky(now);drawMinimap(now);trackQuest();updatePlates();heroTags();if(now-(frame.savedAt||0)>5000){frame.savedAt=now;save();window.dwSlots.save();try{localStorage.setItem('darkwood.wilderness',JSON.stringify({discoveries:[...discoveries],opened:[...openedSites],visited:[...visited]}))}catch(e){}}requestAnimationFrame(frame)}// A cached, seeded panorama. Only sparks, bats, fire and reflections change per frame.
 const realmMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let gateLandscape,selectedSlotIndex=window.dwSlots.active,gateHero,heroHall;
 function heraldPainter(z){
@@ -8079,11 +8381,11 @@ function makeHeroHall(){
  glow(120,120,42,'#4fe7dc36');
  return cv
 }
-function paintSlotHero(ctx,v,x,y,s){
+function paintSlotHero(ctx,v,x,y,s,motion=null,now=performance.now()){
  let old=g,hero=identity,kit=equipment;
  try{
   identity=v.hero;equipment=v.gear;g=ctx;g.save();g.imageSmoothingEnabled=false;
-  g.translate(x,y);g.scale(s,s);knight(false,true)
+  g.translate(x,y);g.scale(s*(motion?.face||1),s);knight(false,true,motion,now)
  }finally{ctx.restore();g=old;identity=hero;equipment=kit}
 }
 function paintHeroHall(t){
