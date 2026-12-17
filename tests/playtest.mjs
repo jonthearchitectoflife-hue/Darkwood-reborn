@@ -40,7 +40,8 @@ for(const [name,options] of [['desktop',{viewport:{width:1280,height:800}}],['mo
  const after=await pos();check('movement changes position',Math.hypot(after.x-before.x,after.y-before.y)>2);
  await shot('movement');
  // Ancient axe: exercise real backpack equip UI, nonstacking fire and save data.
- check('Jon receives Ancient Axe',await page.evaluate(()=>owned(0,11)));
+ if(await page.evaluate(()=>typeof tailor==='function'))check('Names do not grant special equipment',await page.evaluate(()=>!owned(0,11)&&!owned(0,7)));
+ await page.evaluate(()=>{if(!owned(0,11)){loot.push('0:11');save()}});
  await click('#bag');await click('#packTab');await click('[data-item="0,11"]');
  await shot('ancient-axe-tooltip');
  await click('[data-quick="0,11"]');
