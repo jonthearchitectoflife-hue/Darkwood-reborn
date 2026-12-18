@@ -2906,7 +2906,7 @@ function tailor(a,e,step,bob){
  const skin=racialModels[race]?.skin[a.skin]||'#d7956c',hair=hairColors[a.hair]||'#513b32';
  const tint=(hex,t)=>'#'+[1,3,5].map(i=>Math.min(255,Math.max(0,parseInt(hex.slice(i,i+2),16)+t)).toString(16).padStart(2,'0')).join('');
  const shade=tint(skin,-46),gleam=tint(skin,31),strand=tint(hair,49);
- const [body,head,boot,cape,guard]=e.slice(1).map(i=>race==='Human'&&i===12?['#24232a','#55505a','#a89a7e','#54212a','#b64a3e']:dye116(i,h));
+ const [body,head,boot,cape,guard]=e.slice(1).map(i=>dye116(i,h));
  const accent=e[1]<0?'#ba9470':e[1]>0?body[4]:trim;
  const cloth=wiz?['#38215b','#754597','#c5a0f9']:thief?['#252334','#45425b','#9e8caa']:bow?['#183732','#39735d','#9bc073']:holy?['#563221','#cb873a','#fff3bc']:body;
  const n=-H+12+bob,w=dwarf?-11+bob:-15+bob,f=n-10;
@@ -2974,23 +2974,13 @@ function tailor(a,e,step,bob){
  if((!heavy||orc)&&e[1]>=0){l(-shoulder,n,hip,w,'#432529',3);l(-shoulder,n-1,hip,w-1,'#c58c52')}
  r(-hip-1,w,hip*2+3,3,ink);r(-hip,w+1,hip*2+1,1,'#985533');r(-1,w,3,3,gold);r(0,w+1,1,1,ink);
  if(e[1]>=0)gem(0,n+3,accent);
- if(race==='Human'&&e[1]===12){
-  for(let side of [-1,1]){
-   l(side*2,n+1,side*(hip+1),n+3,'#a89a7e');
-   l(side*2,n+4,side*hip,n+6,'#24232a',2);
-   l(side*2,n+5,side*hip,n+7,'#777078');
-   r(side*(hip-1),n+2,1,1,'#d0b88b');
-   r(side*(hip-1),w-2,1,1,'#a89a7e');
-  }
-  r(-1,n+6,3,Math.max(1,w-n-7),'#54212a');
- }
  for(let s of [-1,1]){
   let x=s*shoulder,y=w+1+(s<0?step:-step);
   l(x,n+2,x+s,y,ink,6);l(x,n+2,x+s,y,cut[1],4);
   if(e[1]<0){l(x,n+4,x+s,y,shade,4);l(x-1,n+4,x+s-1,y,skin,2);r(x+s-2,y-1,4,2,'#4c3432')}
   else slab(x+s-2,y-2,4,3,body);
   r(x+s-1,y+1,3,2,skin);
-  if(e[1]<0){if(race==='Human'){r(x-1,n+5,1,Math.max(1,y-n-6),tint(skin,12));r(x+s,y-3,1,2,shade)}continue;}
+  if(e[1]<0)continue;
   const z=heavy||orc?4:3;
   slab(x-z,n-1,2*z,heavy?6:4,body);r(x-z+1,n-2,2*z-2,1,accent);
   if(heavy||chaos||e[1]>=5)r(x-z,n+2,2*z,1,accent);
@@ -3018,12 +3008,11 @@ function tailor(a,e,step,bob){
  if(!ghost){r(-F+2,f+2,F*2-4,7,skin);r(-F+2,f+3,3,3,gleam);r(0,f+6,1,2,gleam)}
  for(let s of [-1,1]){
   if(elf||orc||ghost){let len=elf?7:4;for(let j=0;j<len;j++){const y=f+4-Math.floor(j*.62);r(s*(F+j),y,1,Math.max(2,6-j),ink);r(s*(F+j),y+1,1,Math.max(1,4-j),j>1?gleam:shade)}r(s*(F+1),f+7,1,2,gold)}
-  if(race==='Human'){r(s*2-1,f+5,3,1,'#35272a');r(s*2,f+5,1,1,'#bca88c');r(s*2+1,f+5,1,1,'#29252a')}else{r(s*2-1,f+5,3,2,ink);r(s*2,f+5,2,1,ghost||chaos?eye:'#fff3ce');r(s*2+1,f+5,1,1,eye);}
+  r(s*2-1,f+5,3,2,ink);r(s*2,f+5,2,1,ghost||chaos?eye:'#fff3ce');r(s*2+1,f+5,1,1,eye);
   if(ghost)r(s*2,f+6,1,2,'#448cbd');
   if(!ghost)r(s*2-1,f+4,3,1,hair)
  }
  r(-1,f+8,3,1,ghost?eye:shade);
- if(race==='Human'){r(-1,f+6,1,2,shade);r(-3,f+8,1,1,shade);r(3,f+8,1,1,shade);r(-2,f+9,4,1,tint(skin,-25));}
  if(a.style!=='Shaved'){r(-F,f-1,2*F,4,hair);r(-F+2,f-2,F+3,2,hair);r(-F+1,f+1,2,4,hair);r(-F+1,f,4,1,strand);r(-3,f+2,4,1,strand);if(a.style==='Short')r(2,f-3,3,3,hair)}
  if(dwarf||a.beard==='Beard'){
   const len=dwarf?8:5;
