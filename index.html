@@ -199,7 +199,7 @@ body.utilities #realm150{display:block}
   <div class="slotTools"><button id="gateBack">Back</button><button id="gateEdit">Customize</button><button id="gateDelete">Delete</button></div>
  </div>
 </section>
-<small>BUILD 0.151.0</small></div></div>
+<small>BUILD 0.151.1</small></div></div>
 <div id="creation" hidden><section><h2>Forge your legend</h2><style>#creation{z-index:1000;background:radial-gradient(ellipse,#354839,#101b16 70%);overflow:auto}#creation section{width:min(90vw,560px);max-height:94dvh;overflow:auto;box-sizing:border-box;border:2px solid #a58b57;padding:16px;background:#18251e}#creation #createPreview{width:144px;height:168px;margin:auto;background:radial-gradient(ellipse,#465c42,#18251e 75%)}#creation label{display:flex;justify-content:space-between;gap:8px;margin:8px 0}#creation select,#creation input{max-width:55%}</style><canvas id="createPreview" width="48" height="56"></canvas><label>Preview<select id="previewMode"><option value="gear">Equipped armor</option><option value="base">Without armor</option></select></label><label>Name<input id="createName" maxlength="20" value="Wanderer"></label><div style="border:1px solid #a58b57;padding:10px"><b>Choose your allegiance</b><label>Faction<select id="createFaction"><option>Covenant</option><option>Dreadborn</option></select></label><p id="factionLore"></p></div><label>Race<select id="createRace"></select></label><p id="raceLore"></p><label>Body<select id="createBody"><option>Masculine</option><option>Feminine</option></select></label><label>Class<select id="createClass"><option>Warrior</option><option>Ranger</option><option>Mage</option><option>Rogue</option><option>Paladin</option><option>Ironbound</option><option>Bloodsworn</option><option>Emberborn</option></select></label><label>Complexion<select id="createSkin"><option value="0">Fair</option><option value="1">Warm</option><option value="2">Deep</option></select></label><label>Hair<select id="createHair"><option value="0">Chestnut</option><option value="1">Black</option><option value="2">Silver</option><option value="3">Copper</option></select></label><label>Hair style<select id="createStyle"><option>Short</option><option>Long</option><option>Shaved</option></select></label><label>Facial hair<select id="createBeard"><option>None</option><option>Beard</option></select></label><p id="classLore"></p><button id="createDone">Enter Darkwood</button></section></div><style>
 button{touch-action:manipulation;cursor:pointer}
 button:active:not(:disabled){filter:brightness(1.35)}
@@ -812,7 +812,7 @@ body:has(#townPanel:not([hidden]),#warpPanel:not([hidden]),#mapframe.expanded,#p
 #sheet #slots .filters button{min-width:43px}
 #sheet #slots .paper-slot small{font-size:14px}
 #sheet #slots .pack-title{color:#edcc85}
-</style><div id="targetFrame" hidden><canvas id="targetPortrait" width="40" height="48"></canvas><b id="targetName"></b><small id="targetLevel"></small><div id="targetHealth"><i></i></div><small id="targetHP"></small><div id="targetCast" hidden><i></i></div></div><div id="hud"><canvas id="avatar" width="40" height="48"></canvas><b id="charname">Wanderer</b><small style='color:#d3b875'>BUILD 0.151.0</small><div id="health"></div><small>100 / 100 HP · Lv. 1</small><div id="xp"></div><small>0 XP · 0 crowns</small></div><button id="refresh" aria-label="Refresh game">↻</button><button id="mapframe" aria-label="Toggle enlarged minimap"><div class="maplabel">N ▲ · DARKWOOD</div><canvas id="minimap" width="125" height="100"></canvas><div class="maplegend">◆ YOU · • FOE · <span style="color:#ff775c">✦ BOSS</span></div></button><button id="audioBtn" aria-label="Audio settings">♫</button><div id="audioPanel" hidden><label>Music <input id="musicVolume" type="range" min="0" max="100" value="35"></label><label>Effects <input id="fxVolume" type="range" min="0" max="100" value="55"></label></div><div id="lootToast" hidden></div><button id="talentOpen" aria-label="Talents"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#744027" stroke="#d9af65" stroke-width="2" d="M3 8L15 6L18 8L21 6L33 8V30L21 29L18 31L15 29L3 30Z"/><path fill="#f9d890" d="M5 5L14 4L18 8L22 4L31 5V26L21 25L18 28L15 25L5 26Z"/><path fill="#264853" d="M6 6H14L18 9L22 6H30V24H21L18 27L15 24H6Z"/><path stroke="#070e25" d="M18 9V26"/><path fill="#ffd26d" d="M18 4L20 13L28 15L20 17L18 24L16 17L8 15L16 13Z"/><path fill="#fffee7" d="M18 10L21 15L18 19L15 15Z"/></svg></button><div id="talentPanel" hidden><section id="talentSheet"><button id="talentClose">✕</button><h2>Paths of the Fallen</h2><small id="talentPoints"></small><details id="spellBook"></details><div id="talentGrid"></div><div id="talentDetail">Choose a talent to learn. Follow the links to unlock higher ranks.</div></section></div><button id="bag" aria-label="Backpack"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M11 11V6L14 4H22L25 6V11" fill="none" stroke="#e8b662" stroke-width="3"/><path fill="#6d3723" stroke="#e6af5a" stroke-width="1.5" d="M5 11Q18 6 31 11L33 28L30 32H6L3 28Z"/><path fill="#a96332" d="M7 17H29V28H7Z"/><path fill="#c98141" stroke="#52251a" stroke-width="2" d="M5 11Q17 6 31 11V17L18 22L5 17Z"/><path stroke="#ffe39a" d="M6 12Q18 8 30 12M7 18L18 22L29 18" fill="none"/><path fill="#532419" d="M9 11H12V31H9ZM24 11H27V31H24Z"/><path fill="#ffcb59" d="M14 17H22V24H14ZM8 23H13V26H8ZM23 23H28V26H23Z"/><path fill="#422221" d="M16 19H20V22H16Z"/></svg></button><div id="abilities"><button id="cleave" aria-label="Whirlwind cleave"><svg viewBox="0 0 32 32" shape-rendering="crispEdges"><path fill="#435348" d="M2 2H30V30H2Z"/><path fill="#a3b7ad" d="M4 19H7V23H12V26H21V23H25V19H28V25H24V28H10V25H4Z"/><path fill="#dce5d6" d="M9 23L24 5H28V9L13 26Z"/><path fill="#b49759" d="M6 20L15 27L13 29L4 22Z"/></svg>Cleave<small id="cd1"></small></button><button id="bash" aria-label="Shield bash"><svg viewBox="0 0 32 32" shape-rendering="crispEdges"><path fill="#403e34" d="M2 2H30V30H2Z"/><path fill="#b7a477" d="M10 5H24V8H28V19H25V24H21V28H17V24H13V20H10Z"/><path fill="#536e79" d="M13 8H24V20L19 25L13 19Z"/><path fill="#d5d9c1" d="M17 10H21V21H17Z"/><path fill="#d2b276" d="M2 9H8V12H2ZM4 16H9V19H4Z"/></svg>Bash<small id="cd3"></small></button><button id="guard" aria-label="Shield guard"><svg viewBox="0 0 32 32" shape-rendering="crispEdges"><path fill="#344b43" d="M2 2H30V30H2Z"/><path fill="#c8af70" d="M5 6H12V3H20V6H27V20H24V24H20V28H12V24H8V20H5Z"/><path fill="#657e86" d="M8 8H24V19L16 25L8 19Z"/><path fill="#e4d9ac" d="M14 8H18V22H14ZM10 12H22V16H10Z"/></svg>Guard<small id="cd2"></small></button><button id="technique" aria-label="Class technique"></button><button id="special" aria-label="Talent ability"><svg viewBox="0 0 32 32"><path d="M16 2L20 12 30 16 20 20 16 30 12 20 2 16 12 12Z" fill="#bda16b" stroke="#f1dba1"/></svg><span id="specialName">Power</span><small id="specialCD"></small></button></div><div id="notice" style="position:absolute;bottom:22px;left:12px;max-width:55%;color:#e9dbb8;text-shadow:1px 2px black;pointer-events:none">Tap to move · Tap a foe to attack</div><style>
+</style><div id="targetFrame" hidden><canvas id="targetPortrait" width="40" height="48"></canvas><b id="targetName"></b><small id="targetLevel"></small><div id="targetHealth"><i></i></div><small id="targetHP"></small><div id="targetCast" hidden><i></i></div></div><div id="hud"><canvas id="avatar" width="40" height="48"></canvas><b id="charname">Wanderer</b><small style='color:#d3b875'>BUILD 0.151.1</small><div id="health"></div><small>100 / 100 HP · Lv. 1</small><div id="xp"></div><small>0 XP · 0 crowns</small></div><button id="refresh" aria-label="Refresh game">↻</button><button id="mapframe" aria-label="Toggle enlarged minimap"><div class="maplabel">N ▲ · DARKWOOD</div><canvas id="minimap" width="125" height="100"></canvas><div class="maplegend">◆ YOU · • FOE · <span style="color:#ff775c">✦ BOSS</span></div></button><button id="audioBtn" aria-label="Audio settings">♫</button><div id="audioPanel" hidden><label>Music <input id="musicVolume" type="range" min="0" max="100" value="35"></label><label>Effects <input id="fxVolume" type="range" min="0" max="100" value="55"></label></div><div id="lootToast" hidden></div><button id="talentOpen" aria-label="Talents"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#744027" stroke="#d9af65" stroke-width="2" d="M3 8L15 6L18 8L21 6L33 8V30L21 29L18 31L15 29L3 30Z"/><path fill="#f9d890" d="M5 5L14 4L18 8L22 4L31 5V26L21 25L18 28L15 25L5 26Z"/><path fill="#264853" d="M6 6H14L18 9L22 6H30V24H21L18 27L15 24H6Z"/><path stroke="#070e25" d="M18 9V26"/><path fill="#ffd26d" d="M18 4L20 13L28 15L20 17L18 24L16 17L8 15L16 13Z"/><path fill="#fffee7" d="M18 10L21 15L18 19L15 15Z"/></svg></button><div id="talentPanel" hidden><section id="talentSheet"><button id="talentClose">✕</button><h2>Paths of the Fallen</h2><small id="talentPoints"></small><details id="spellBook"></details><div id="talentGrid"></div><div id="talentDetail">Choose a talent to learn. Follow the links to unlock higher ranks.</div></section></div><button id="bag" aria-label="Backpack"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M11 11V6L14 4H22L25 6V11" fill="none" stroke="#e8b662" stroke-width="3"/><path fill="#6d3723" stroke="#e6af5a" stroke-width="1.5" d="M5 11Q18 6 31 11L33 28L30 32H6L3 28Z"/><path fill="#a96332" d="M7 17H29V28H7Z"/><path fill="#c98141" stroke="#52251a" stroke-width="2" d="M5 11Q17 6 31 11V17L18 22L5 17Z"/><path stroke="#ffe39a" d="M6 12Q18 8 30 12M7 18L18 22L29 18" fill="none"/><path fill="#532419" d="M9 11H12V31H9ZM24 11H27V31H24Z"/><path fill="#ffcb59" d="M14 17H22V24H14ZM8 23H13V26H8ZM23 23H28V26H23Z"/><path fill="#422221" d="M16 19H20V22H16Z"/></svg></button><div id="abilities"><button id="cleave" aria-label="Whirlwind cleave"><svg viewBox="0 0 32 32" shape-rendering="crispEdges"><path fill="#435348" d="M2 2H30V30H2Z"/><path fill="#a3b7ad" d="M4 19H7V23H12V26H21V23H25V19H28V25H24V28H10V25H4Z"/><path fill="#dce5d6" d="M9 23L24 5H28V9L13 26Z"/><path fill="#b49759" d="M6 20L15 27L13 29L4 22Z"/></svg>Cleave<small id="cd1"></small></button><button id="bash" aria-label="Shield bash"><svg viewBox="0 0 32 32" shape-rendering="crispEdges"><path fill="#403e34" d="M2 2H30V30H2Z"/><path fill="#b7a477" d="M10 5H24V8H28V19H25V24H21V28H17V24H13V20H10Z"/><path fill="#536e79" d="M13 8H24V20L19 25L13 19Z"/><path fill="#d5d9c1" d="M17 10H21V21H17Z"/><path fill="#d2b276" d="M2 9H8V12H2ZM4 16H9V19H4Z"/></svg>Bash<small id="cd3"></small></button><button id="guard" aria-label="Shield guard"><svg viewBox="0 0 32 32" shape-rendering="crispEdges"><path fill="#344b43" d="M2 2H30V30H2Z"/><path fill="#c8af70" d="M5 6H12V3H20V6H27V20H24V24H20V28H12V24H8V20H5Z"/><path fill="#657e86" d="M8 8H24V19L16 25L8 19Z"/><path fill="#e4d9ac" d="M14 8H18V22H14ZM10 12H22V16H10Z"/></svg>Guard<small id="cd2"></small></button><button id="technique" aria-label="Class technique"></button><button id="special" aria-label="Talent ability"><svg viewBox="0 0 32 32"><path d="M16 2L20 12 30 16 20 20 16 30 12 20 2 16 12 12Z" fill="#bda16b" stroke="#f1dba1"/></svg><span id="specialName">Power</span><small id="specialCD"></small></button></div><div id="notice" style="position:absolute;bottom:22px;left:12px;max-width:55%;color:#e9dbb8;text-shadow:1px 2px black;pointer-events:none">Tap to move · Tap a foe to attack</div><style>
 #panel{padding:6px;background:#070912b8}
 #panel #sheet{position:relative;box-sizing:border-box;width:min(100%,436px);height:min(94dvh,736px);max-width:100%;overflow:hidden;display:flex;flex-direction:column;text-align:left;padding:9px;font:15px/1.3 Georgia;color:#e6d9c0;background:radial-gradient(ellipse at 50% 15%,#323038,#1c1b23 58%,#13141b);border:4px ridge #b59460}
 #panel #sheet *{box-sizing:border-box}
@@ -1063,7 +1063,7 @@ function presentPicture(now,initial){
 }
 function graphicsMode(safe){
  const link=new URL(location.href);link.searchParams.set('graphics',safe?'safe':'normal');
- link.searchParams.set('v','1510');link.searchParams.set('t',Date.now());
+ link.searchParams.set('v','1511');link.searchParams.set('t',Date.now());
  if(document.getElementById('frontGate').hidden)sessionStorage.setItem('dw.roster',onlineRequested||party?.world?'online':'solo');
  location.replace(link.href)
 }
@@ -3599,9 +3599,9 @@ function marchRelic(x,y,a,m,now){
 // Compact sprite painter. Independent wing, horn, weapon, belly, shield and leg poses.
 const marchMetal=[
  ['#202437','#3b5879','#bedff2','#204967','#7fe8ff'],['#351624','#942330','#ecab5d','#5f1926','#ff5724'],
- ['#191e38','#29558a','#ede5cd','#25427d','#56dafa'],['#282527','#697434','#d5bd6e','#494633','#bbef46'],
- ['#361923','#a5381b','#ffcd74','#771e16','#ff8332'],['#20192f','#544364','#f0d6a1','#38284c','#d795ff'],
- ['#17282b','#30634e','#e7b162','#225342','#64fed4'],['#271c26','#644038','#e6a855','#582829','#ffa349']
+ ['#121b36','#345499','#e2ebff','#392f91','#53f5ed'],['#282527','#697434','#d5bd6e','#494633','#bbef46'],
+ ['#291e24','#af642a','#ffdf83','#543436','#ff8b24'],['#201830','#754a86','#f3e4ce','#451f68','#e287ff'],
+ ['#17282b','#30634e','#e7b162','#225342','#64fed4'],['#1e1624','#594758','#f1ce94','#732339','#ff6845']
 ];
 marchMetal.push(['#152338','#265b82','#ffda86','#183856','#88fff4'],['#270f22','#a32d35','#e7b774','#541628','#ff6947']);
 marchMetal.push(['#281222','#ac203d','#ffdca2','#621730','#ff536b'],['#21313d','#ae723a','#fff1be','#216762','#72ffee'],['#17162f','#524383','#ddb7ff','#2c1955','#c781ff']);
@@ -3758,7 +3758,7 @@ function marchSet(a,e,n,shoulder,f,r,l,gem,ink){
   }
   gem(0,n+5,g)
  }
- if(e[2]>=26){
+ if(e[2]>=34){
   const [d,m,h,c,g]=marchMetal[e[2]-26];
   if(e[2]>=34){
    const span=({Dwarf:3,Orc:6,Elf:4,Chaosborn:6})[a.race]||5;
@@ -3939,6 +3939,242 @@ function beastSize(b){
  const t=bestiary[b];
  return b>=38?[.85,.91,1.06,1.21,1.12,1.44][(b-38)%6]:[.88,.97,1.06,1.18,1.32][t[3]]
 }
+// Regional tells are baked with the six existing gait frames, including the attack pose.
+function tells152(z,b,tick,swing){
+ const {r,l,ink,ivory,stroke,skull,gem,slab}=sigilPen(z);
+ const v=b>=74?b-74:[1,4,1,5,3,3,0,5,2,1,6,7][b-62],pal=marchMetal[v], [d,m,h,c,a]=pal;
+ let y=-41-[0,1,1,2,1,0][tick]-(swing?2:0),shift=[0,0,-3,0,3,0][tick],u=26+(swing?3:0);
+ const rod=(x,y,X,Y,h,q=2)=>{l(x,y,X,Y,ink,q+2);l(x,y,X,Y,h,q)};
+ if(b===62){
+  for(let j=0;j<7;j++){let x=-19-j*2,Y=-18+j*2+Math.sin(tick+j*.7)*3;r(x-2,Y-2,5,5,ink);r(x-1,Y-1,3,3,h);r(x,Y,1,1,d)}
+  skull(-32,-6,h)
+ }
+ if(b===63){
+  // A deserter in a slashed sallet with a torn pennant.
+  slab(-7,y-6,15,10,['#271e26','#696270','#c3a684']);
+  for(let j=0;j<4;j++)r(-6+j*4,y-1,3,2,ink);
+  stroke(ink,6,0,y-6,-4,y-12,-15,y-12,-22,y-5);
+  stroke('#cc3631',4,0,y-7,-4,y-12,-15,y-12,-22,y-5);
+  l(-15,y-13,-4,y-13,'#ff9f4c');
+  for(let j=0;j<15;j++)r(25-j,-37-swing*12+(j>>2),1,7-j%3,j%5?'#aa272a':h)
+ }
+ if(b===64||b===73){
+  if(b===64){
+   for(let j=0;j<5;j++){rod(11+j*4,-12,13+j*4,-6,'#ccbb8b',1);r(10+j*4,-15,3,2,'#ff571e')}
+   l(-16,-15,-6,-10,h,2);l(-6,-10,4,-14,h,2)
+  }else{
+   for(let j=0;j<6;j++)rod(6+j*2,-22,-5+j*2,-34+j*2,'#602e2e',3);
+   rod(12,-24,10,-37,'#d7793d');rod(22,-26,26,-36,'#eeb960');
+   rod(26,-11,31,-21,ivory,2);r(21,-20,6,2,'#ffae25')
+  }
+ }
+ if(b===65){
+  for(let j=-1;j<=1;j++){let X=26+j*6,Y=y-5-Math.abs(j)*4;r(X-1,Y,3,8,'#d5b392');r(X,Y-3,2,4,'#c982ff');r(X,Y-2,1,2,ivory)}
+  for(let s of [-1,1]){rod(4*s,y+9,13*s,-6,c,5);l(4*s,y+10,13*s,-6,'#b07cce')}
+  gem(0,y+13,'#ff90ec')
+ }
+ if(b===66||b===77){
+  if(b===66){
+   rod(-21,-11,-26,-47,'#ad8950',3);rod(-26,-44,-34,-39,ivory);rod(-34,-39,-35,-29,'#a9c968',2);
+   r(-31,-52,11,8,ink);r(-30,-51,9,6,'#9cba52');r(-29,-50,6,2,'#e9f688')
+  }else{
+   for(let s of [-1,1]){rod(14*s,y+7,21*s,y-16,h,4);rod(21*s,y-16,27*s,y-20,h,3);gem(21*s,y-14,a)}
+   for(let j=-2;j<=2;j++){r(j*6,-18,2,6+Math.abs(j),ivory);r(j*6,-12,1,3,'#abdc45')}
+  }
+ }
+ if(b===67)for(let j=0;j<5;j++)gem(-20+j*5,-7-j*3+shift,a);
+ if(b===68||b===74){
+  for(let s of [-1,1])for(let j=0;j<3;j++){
+   const X=s*(10+4*j),Y=y-15+3*j;
+   rod(X,y+6,X+s*4,Y,j===0?'#749fc6':'#458998',3);l(X-1,y+2,X+s*4,Y,'#cdffff')
+  }
+  if(b===74){crest152(z,26,-18,y+21,1.72);rod(-7,y,0,y+15,h,3);rod(7,y,0,y+15,h,3);gem(1,y+11,a)}
+ }
+ if(b===69||b===79){
+  if(b===69){slab(-28,-37,19,33,pal);r(-27,-35,16,28,d);rod(-19,-33,-19,-10,h,1);l(-25,-25,-12,-25,h,2);skull(-19,-24,ivory)}
+  else for(let j of [-2,-1,0,1,2]){
+   const x=j*6,v=y-21+Math.abs(j)*3;
+   rod(x*.65,y-6,x,v,h);skull(x,v,ivory);r(x-1,v-6,2,3,a)
+  }
+ }
+ if(b===70||b===76){
+  for(let s of [-1,1])for(let j=0;j<6;j++){
+   let u=36-j*2,k=-27-j*2+3*(tick%2);
+   rod((u-3)*s,k-12,u*s,k+(b===76?8:2),j%2?m:h,2);l(u*s,k+1,(u-1)*s,k-7,a)
+  }
+  if(b===76){crest152(z,28,0,y+14,1.22);rod(26,-34,33,-54,a,2);rod(26,-34,19,-54,a,2)}
+  else {rod(2,y+1,12,y+6,h,2);r(8,y+4,3,1,ivory)}
+ }
+ if(b===71||b===75){
+  if(b===71){
+   // Long, hinged reptilian snout.
+   rod(2,y+6,14+swing*4,y+8,m,8);rod(5,y+11,15,y+12+3*swing,h);
+   r(10,y+5,8,4,d);r(11,y+5,3,1,'#ff5c23');
+   for(let j=0;j<3;j++)r(7+4*j,y+9,1,3,ivory);
+   for(let j=0;j<4;j++)rod(-4,y+4-j*3,-13-j*2,y+2-j*4,h)
+  }else{
+   for(let s of [-1,1])for(let j=0;j<3;j++)l(s*(19+j*5),-47,s*(23+j*5),-27+j*2,j%2?'#ef441e':'#af311c',2);
+   crest152(z,27,0,y+16,1.32)
+  }
+ }
+ if(b===72||b===80){
+  if(b===72){for(let j=0;j<4;j++)gem(j*4-5,y+2+Math.abs(j-1),j%2?'#e1536a':'#ffb5bb')}
+  else for(let s of [-1,1]){
+   rod(s*7,y-5,s*11,y-18,h);rod(s*11,y-12,s*19,y-19,h);
+   for(let j of [10,17,21]){r(s*j-1,y-20+(j%4),3,5,a);r(s*j,y-20+(j%4),1,2,ivory)}
+   for(let j=0;j<4;j++)rod(s*(8+3*j),y+14,s*(12+4*j),-2-j%2*4,m,2)
+  }
+ }
+ if(b===78){
+  for(let s of [-1,1]){
+   slab(s*16-4,y-13,9,17,pal);r(s*16-3,y-12,7,3,ink);
+   for(let j=0;j<3;j++)r(s*16-2,y-6+j*3,5,1,a)
+  }
+  crest152(z,30,0,y+14,1.25);
+  rod(0,y-6,0,y+8,h,3);r(-6,y,13,2,'#ff6c19');r(-3,y,7,1,ivory)
+ }
+ if(b===81){
+  rod(22,-24,31,-46,h,3);rod(31,-46,29,-52,ivory);rod(23,-17,35,-29,ivory);
+  for(let j=-1;j<=1;j++){r(j*11-3,-43,6,9,ink);r(j*11-2,-43,4,8,'#d3481f');r(j*11-1,-41,2,5,'#ffdb66')}
+ }
+ if([62,68,69,74,75,78].includes(b)){
+  const Y=-18+(swing?-12:shift);
+  for(let j=0;j<18;j++){
+   let w=(b===78?6:Math.round(3+Math.cos(j*.36)*3)),X=20-w;
+   r(X,Y-22+j,15+w,1,ink);
+   if(j===0||j===17)continue;
+   r(X+1,Y-22+j,13+w,1,m);r(31,Y-22+j,3,1,h);r(X+1,Y-22+j,2,1,h);
+   if(j%3===1)r(30,Y-22+j,1,1,a)
+  }
+  if(b===62)skull(25,Y-14,h);else crest152(z,26+v,25,Y-14);
+  if(b===68)for(let k of [-1,0,1])rod(25+5*k,Y-21,25+6*k,Y-27+2*Math.abs(k),a,1);
+  if(b===69){rod(18,Y-7,35,Y-7,h);rod(26,Y-20,26,Y-30,ivory);gem(26,Y-12,a)}
+ }
+}
+// Boss trophies. Crests share their silhouette across fitted gear, loot and inventory.
+function crest152(z,i,x,y,s=1){
+ const [d,m,h,c,a]=marchMetal[i-26],{r,l,gem,stroke,ink,ivory,skull,stamp}=sigilPen(z);
+ z.save();z.translate(x,y);z.scale(s,s);
+ const spike=(x,y,X,Y,col)=>{l(x,y,X,Y,ink,3);l(x,y,X,Y,col)};
+ if(i===26){
+  for(let d of [-1,1]){spike(d,2,4*d,-3,h);l(2*d,1,3*d,3,a)}
+  spike(0,2,0,-5,a);gem(0,0,ivory)
+ }else if(i===27){
+  stamp(-4,-6,['000001000','000012100','010122100','012123210','012232210','122343221','123444321','012333210','001222100','000111000'],[null,ink,'#d62f20','#ff9929','#fff9a6'])
+ }else if(i===28){
+  stroke(ink,4,2,-5,-2,0,2,0,-2,5);stroke(a,2,2,-5,-2,0,2,0,-2,5);l(-1,0,2,0,ivory)
+ }else if(i===29){
+  for(let u of [-1,1]){spike(u*2,-1,u*4,-4,h);spike(u,2,u*2,4,c)}
+  r(-4,-2,9,5,ink);r(-3,-1,7,3,a);r(0,-2,1,5,d);r(1,-1,1,1,ivory)
+ }else if(i===30){
+  for(let u of [-1,1]){r(u*4-1,-2,3,5,ink);l(u*3,-3,u*3,3,h,2)}
+  r(-2,-5,5,10,d);for(let j=-3;j<5;j+=3)r(-1,j,3,2,a);r(0,-3,1,2,ivory)
+ }else if(i===31){
+  for(let j of [-1,0,1])spike(j*3,0,j*4,-5+2*Math.abs(j),a);
+  skull(0,1,h);r(-2,1,1,1,a);r(1,1,1,1,a)
+ }else if(i===32){
+  for(let u of [-1,1]){stroke(ink,3,0,3,4*u,0,4*u,-3);stroke(a,1,0,3,4*u,0,4*u,-3);r(u*2-1,-4,2,3,h)}
+  gem(0,0,a)
+ }else{
+  for(let u of [-1,1]){spike(3*u,3,4*u,-4,h);l(-4*u,-1,4*u,2,c,2)}
+  gem(0,-1,a);r(0,-3,1,6,ivory)
+ }
+ z.restore()
+}
+function vestments152(z,e,n,f,shoulder){
+ const {r,l,ink,stroke,gem}=sigilPen(z);
+ if(e[1]>=26&&e[1]<=33){
+  const i=e[1],[d,m,h,c,a]=marchMetal[i-26];
+  for(let s of [-1,1]){
+   let x=s*(shoulder+2);
+   if(i===26||i===28||i===32){
+    for(let j=0;j<3;j++){
+     const u=x+s*(j+3),v=n+j*2,w=u+s*(i===26?0:3),b=v-(i===28?7:5);
+     l(x,v,w,b,ink,4);l(x,v,w,b,j===1?a:h,2);r(w,b-1,1,1,a)
+    }
+   }else if(i===30||i===33){
+    r(x-4,n-6,9,9,ink);r(x-3,n-5,7,6,m);r(x-3,n-5,7,1,h);
+    for(let j of [-2,0,2])r(x+j,n-3,1,4,i===30?a:h)
+   }else if(i===31){
+    for(let j of [2,5]){l(x+s*j,n-3,x+s*j,n+7,ink,3);l(x+s*j,n-3,x+s*j,n+5,h);r(x+s*j-1,n+6,3,2,a)}
+   }else if(i===29){
+    gem(x+s*2,n-2,a);gem(x+s*4,n+1,h);r(x+s*5,n+3,1,4,a)
+   }else {l(x,n+1,x+s*5,n-7,ink,4);l(x,n+1,x+s*5,n-7,h,2);r(x+s*5,n-8,1,3,a)}
+  }
+  crest152(z,i,0,n+5,.74)
+ }
+ if(e[2]<26||e[2]>33)return;
+ const i=e[2],[d,m,h,c,a]=marchMetal[i-26];
+ for(let s of [-1,1]){
+  let u=s*5,Y=f-1;
+  const limb=(x,y,X,V,b)=>{l(x,y,X,V,ink,4);l(x,y,X,V,b,2)};
+  if(i===26){limb(u,Y,9*s,Y-6,h);limb(u,Y,5*s,Y-7,a)}
+  if(i===27){limb(u,Y,11*s,Y-2,h);limb(11*s,Y-2,12*s,Y-8,'#d2612c');r(12*s,Y-9,1,2,'#ffe88d')}
+  if(i===28)for(let j=0;j<3;j++)limb(u,Y+j*2,s*(10+j),Y-7+j*3,j===1?a:h);
+  if(i===29){limb(u,Y+1,9*s,Y+5,m);limb(9*s,Y+5,12*s,Y,h);r(s*8,Y+5,1,4,a)}
+  if(i===30){r(u-2,Y-5,5,8,ink);r(u-1,Y-4,3,7,h);r(u,Y-3,1,4,d)}
+  if(i===31){limb(u,Y+1,9*s,Y-5,h);r(9*s-1,Y-7,3,3,a)}
+  if(i===32){limb(u,Y+1,10*s,Y-3,h);limb(10*s,Y-3,10*s,Y-8,m);l(10*s,Y-4,14*s,Y-6,a,2)}
+  if(i===33){limb(u,Y+1,10*s,Y-2,m);limb(10*s,Y-2,8*s,Y-6,h);limb(8*s,Y-6,5*s,Y-6,h)}
+ }
+ if(i===30||i===31){for(let j of [-3,0,3]){r(j-1,f-9+Math.abs(j),3,7,ink);r(j,f-8+Math.abs(j),1,7,h)}}
+ gem(0,f-2,a)
+}
+// Tiny, bounded glows. No canvas blur and no new per-frame sprite textures.
+function plume152(z,i,x,y,time,size,still){
+ const a=marchMetal[i-26][4],t=still?.6:time*.002;
+ z.save();z.translate(Math.round(x),Math.round(y));
+ const r=(x,y,w,h,c)=>{z.fillStyle=c;z.fillRect(Math.round(x),Math.round(y),w,h)};
+ r(-5,-4,11,9,a+'22');r(-3,-5,7,10,a+'32');
+ if(i===27){
+  for(let j=-3;j<=3;j++){
+   let h=Math.round((6-Math.abs(j)+Math.sin(t*4+j*7)*2)*size);
+   for(let k=0;k<h;k+=2){
+    const d=j+Math.sin(k*.45+t*3)*k*.21;
+    r(d,-k,2,2,k>h*.72?'#f94a1a':k>h*.35?'#ff9821':'#fff38d')
+   }
+  }
+ }else if(i===28){
+  const points=[[0,0],[2,-3],[-1,-4],[Math.floor(Math.sin(t*6)*4),-8]];
+  const [,line]=pixelPen(z);
+  for(let j=1;j<4;j++){line(...points[j-1],...points[j],a,2);line(...points[j-1],...points[j],'#e6ffff')}
+ }else{
+  for(let j=0;j<4;j++){
+   const u=(t*.65+j*.25)%1,v=t*1.9+j*1.57;
+   let X=Math.sin(v)*(4+2*u),Y=i===31?Math.cos(v)*5:3-u*10*size;
+   if(i===26||i===32)r(X-1,Y,3,1,a);
+   if(i===29)r(X-1,Y-1,3,3,'#538b48');
+   r(X,Y,1,j%2+1,j%3?a:'#ffffd0')
+  }
+ }
+ z.restore()
+}
+function arm152(a,i,now,stamp){
+ const [r,l,gem]=pixelPen(g),[d,m,h,c,light]=marchMetal[i-26];
+ const bow=a.origin==='Ranger',short=a.origin==='Rogue',staff=a.origin==='Mage',heavy=a.origin==='Paladin';
+ let y=short?-10:staff?-21:heavy?-17:-18;
+ if(bow){
+  for(let s of [-1,1]){
+   l(4,6*s,8,11*s,d,3);l(4,6*s,8,11*s,h);
+   if(i===32||i===28)l(5,9*s,3,16*s,light);
+   gem(7,10*s,light)
+  }
+ }else if(staff||heavy){
+  crest152(g,i,0,y,staff?1.12:1)
+ }else{
+  const end=short?-15:-24;
+  for(let j=-7;j>end;j-=3)r((i%2?1:-1),j,1,2,light);
+  if(i===26||i===31||i===33)for(let s of [-1,1]){l(0,-5,6*s,-8,d,3);l(0,-5,6*s,-8,h)}
+  if(i===32)for(let j=0;j<3;j++)l(2,-8-j*3,5,-11-j*3,light,2);
+  if(i===30){r(-2,y+2,5,6,d);for(let j=3;j<8;j+=2)r(-1,y+j,3,1,light)}
+  gem(0,-6,light)
+ }
+ if(!stamp){
+  plume152(g,i,bow?6:0,bow?-6:y+2,now,short?.93:1.4,realmMotion.matches);
+  if(i===27&&!short)plume152(g,i,bow?6:1,bow?9:-10,now+341,1,realmMotion.matches)
+ }
+}
+
 function infernalPlate(z,b,tick,swing){
  const {r,l,gem,ink,ivory,stroke,skull,tooth,stamp}=sigilPen(z);
  const v=b>=74?b-74:[1,4,1,5,3,3,0,5,2,1,6,7][b-62];
@@ -4024,18 +4260,10 @@ function infernalPlate(z,b,tick,swing){
   }
   l(0,y-8,0,y+4,h,2);gem(0,y-5,a)
  }
- if([62,74,75,78].includes(b)){
-  const v=-18+(swing?-12:diff);
-  for(let j=0;j<18;j++){
-   const q=3+Math.round(4*Math.cos(j*.32));
-   r(19-q,v-23+j,17+q,1,ink);r(20-q,v-22+j,14+q,1,d);r(27,v-22+j,7,1,m);r(33-j%3,v-22+j,2,1,h);
-   if(j%3===1)r(31,v-22+j,1,2,a)
-  }
-  skull(25,v-14,gold)
- }
+
 }
 function bestialEdge(z,b,tick,swing){
- if(b>=62)infernalPlate(z,b,tick,swing);
+ if(b>=62){infernalPlate(z,b,tick,swing);tells152(z,b,tick,swing)}
  const {r,l,ink,skull,tooth}=sigilPen(z);
  if(b<56){
   const f=bestiary[b][1],pal=beastDyes[beastTone(b)],j=tick%2;
@@ -4333,6 +4561,12 @@ function drawBeast(b,x,y,face,moving,now,wind,hit,seed=0,scale=1){
  }
  g.scale(face*size,size);
  g.drawImage(art,-40+(wind?2:hit?-2:0),-69);
+ if(b>=74&&b<=81){
+  const still=realmMotion.matches;if(preferSafe)now=Math.floor(now/90)*90;
+  let id=b-48;
+  if(b===75||b===78||b===74)plume152(g,id,26,wind?-48:-36,now,1.55,still);
+  for(let s of [-1,1])plume152(g,id,s*(b===81?11:18),b===81?-48:-43,now+s*244,1.28,still)
+ }
  if(wind){
   const hue=beastDyes[beastTone(b)]?.[4]||'#ffad50';
   for(let j=0;j<4;j++){
@@ -5068,7 +5302,7 @@ function forgeArm(a,i,t,draw,stamp,loose){
  const head=bow?0:short?-14:wand?-21:-19;
  function inlay(x,y,u,v){l(x,y,u,v,ink,4);l(x,y,u,v,m,2);l(x-1,y,u-1,v,b)}
  const metal=i===3?'#846044':b,flame=i===11?'#ff7046':fire;
- if(i>=5&&!stamp&&!realmMotion.matches){
+ if(i>=5&&(i<26||i>33)&&!stamp&&!realmMotion.matches){
   const time=t*.003;
   for(let j=0;j<6;j++){
    let u=(time*.26+j*.167)%1,px=Math.round(Math.cos(j*3+time*.45)*(bow?4:3))+(bow?4:0);
@@ -5337,6 +5571,7 @@ function tailor(a,e,step,bob){
  }
  marchSet(a,e,n,shoulder,f,r,l,gem,ink);
  armoryBody(ctx,a,e,n,w,f,F,shoulder,step,h,hair,skin);
+ if(e[1]>=26&&e[1]<34||e[2]>=26&&e[2]<34)vestments152(ctx,e,n,f,shoulder);
  if(bodyFrames.size>260)bodyFrames.clear();
  bodyFrames.set(key,cv);return cv
 }
@@ -5360,7 +5595,8 @@ function classArm(a,i,now,attack,stamp=false,loose=false){
  }
  if(i===11&&a.origin==='Warrior'){g.scale(.78,.78);ancientAxeArt(now);return}
  if(i===12&&a.origin==='Warrior'){g.scale(.82,.82);eclipseBlade(now);return}
- forgeArm(a,i,now,attack,stamp,loose)
+ forgeArm(a,i,now,attack,stamp,loose);
+ if(i>=26&&i<=33)arm152(a,i,now,stamp)
 }
 // Cache crisp SVG runs from the same pixel drawing. Drop images also consume this SVG.
 const armIcons=new Map();
@@ -5413,7 +5649,13 @@ function armIcon(a,i,slot=0){
  const cv=document.createElement('canvas'),edge=60;cv.width=cv.height=edge;
  const ctx=cv.getContext('2d',preferSafe?{willReadFrequently:true}:undefined),old=g,bow=a.origin==='Ranger',short=a.origin==='Rogue';
  try{
-  if(slot)reliquary(ctx,a,i,slot);else{g=ctx;ctx.translate(bow?30:23,bow?30:37);ctx.rotate(.76);
+  if(slot){
+   reliquary(ctx,a,i,slot);
+   if(i>=26&&i<=33){
+    const X=slot===3?5:0,Y=slot===2?-6:slot===3?-3:slot===4?2:0;
+    crest152(ctx,i,X,Y,slot===3?.65:1)
+   }
+  }else{g=ctx;ctx.translate(bow?30:23,bow?30:37);ctx.rotate(.76);
   ctx.scale(short?1.5:1.11,short?1.5:1.11);classArm(a,i,0,0,true);
   ctx.fillStyle='#9c5a39';ctx.fillRect(-1,-1,3,4)}
  }finally{g=old}
@@ -5650,6 +5892,11 @@ function knight(m,preview=false,motion=null,now=performance.now()){
   g.save();g.globalAlpha*=.25*act.held;g.drawImage(body,-34,-51);g.restore()
  }
  g.drawImage(body,-27,-53);
+ const mantle=worn[1];
+ if(mantle>=26&&mantle<=33){
+  const still=realmMotion.matches;
+  for(let side of [-1,1])plume152(g,mantle,side*(h[1]+2),-h[0]+11+bob,now+side*213,.87,still)
+ }
  const i=equipment[0],v=i===11&&a.origin==='Warrior'?'axe':classModel().weapon;
  const wrist=(a.race==='Dwarf'?-9:-13)+bob-step;
  const hx=h[1]+(v==='bow'?5:3)+(act?.mx||0),hy=wrist-(v==='bow'?3:0)+(act?.my||0);
@@ -6379,7 +6626,7 @@ function openKit(view){
 document.getElementById('hud').onclick=()=>openKit('hero');
 document.getElementById('bag').onclick=()=>openKit('pack');
 panel.onclick=e=>{if(e.target===panel)panel.hidden=true};
-document.querySelector('#refresh').onclick=()=>{location.href=location.pathname+'?v=1510&t='+Date.now()};hitScreen.onpointerdown=e=>{
+document.querySelector('#refresh').onclick=()=>{location.href=location.pathname+'?v=1511&t='+Date.now()};hitScreen.onpointerdown=e=>{
  if(party&&!partyBusy&&!party.lost&&performance.now()-lastPacketAt>200){
   clearTimeout(partyTimer);partyTimer=setTimeout(()=>partyPost('pulse'),0)
  }
