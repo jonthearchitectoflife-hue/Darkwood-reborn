@@ -62,9 +62,9 @@ for(const [name,options] of [['desktop',{viewport:{width:1280,height:800}}],['mo
 
 
  // World boss visual and mechanics audit in a disposable browser profile.
- check('World boss spawns with 6500 HP',await page.evaluate(()=>worldBoss.hp===6500&&enemies.includes(worldBoss)));
+ check('World boss spawns with 11700 HP',await page.evaluate(()=>worldBoss.hp===11700&&worldBoss.max===11700&&enemies.includes(worldBoss)));
  if(!await page.locator('#devWarp').isVisible())await click('#utilityToggle');
- await click('#devWarp');check('World boss advertised on realm map',await page.locator('#worldBossMapStatus').innerText().then(t=>t.includes('6500')));
+ await click('#devWarp');check('World boss advertised on realm map',await page.locator('#worldBossMapStatus').innerText().then(t=>t.includes('11700 / 11700 HP')));
  await shot('world-boss-map');await click('#warpClose');
  await page.evaluate(()=>{stopTrip();p.x=worldBoss.x;p.y=worldBoss.y+70;t={...p};foe=null;pendingHit=null;worldBoss.next=performance.now()+300;});
  await page.waitForTimeout(900);await shot('world-boss-telegraph');
